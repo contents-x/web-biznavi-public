@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 313" width="420" height="313" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 「情報が散らばる」の Before の絵（2026-11-09）。表・メール・書類・チャットが散らばっている様子。
+       特定の会社のロゴやアプリが分からない、一般的なアイコンだけで描く -->
+  <defs>
+    <g id="tile">
+      <rect x="-43" y="-40" width="92" height="92" rx="18" fill="#0e2a1f" fill-opacity=".08"/>
+      <rect x="-46" y="-46" width="92" height="92" rx="18" fill="#fff" stroke="#22302a" stroke-width="4.5"/>
+    </g>
+    <g id="sheet">
+      <rect x="-21" y="-27" width="42" height="54" rx="6" fill="#eef1f2" stroke="#9eaab1" stroke-width="2.5"/>
+      <path d="M-11 -12H11M-11 -2H11M-11 8H4" stroke="#9eaab1" stroke-width="2.5"/>
+    </g>
+  </defs>
+
+  <!-- 散らばった紙 -->
+  <use href="#sheet" transform="translate(202 46) rotate(12) scale(1.32)"/>
+  <use href="#sheet" transform="translate(42 176) rotate(-14) scale(1.32)"/>
+  <use href="#sheet" transform="translate(379 178) rotate(14) scale(1.32)"/>
+
+  <!-- 動きの線 -->
+  <path d="M76 42l-15-15M96 30l-5-20M60 62l-20-6" stroke="#22302a" stroke-width="5"/>
+  <path d="M344 284c10 2 18-2 24-10M356 302c12 0 22-6 28-16" stroke="#22302a" stroke-width="5"/>
+
+  <!-- 表 -->
+  <g transform="translate(138 114) rotate(-9) scale(1.14)">
+    <use href="#tile"/>
+    <rect x="-27" y="-22" width="54" height="44" rx="5" fill="#e8f5ec" stroke="#1d7a3e" stroke-width="3"/>
+    <path d="M-27 -10H27" stroke="#1d7a3e" stroke-width="3"/>
+    <rect x="-25.5" y="-20.5" width="51" height="10" rx="3.5" fill="#1d7a3e"/>
+    <path d="M-27 6H27M-9 -10V22M9 -10V22" stroke="#1d7a3e" stroke-width="3"/>
+  </g>
+
+  <!-- メール -->
+  <g transform="translate(286 104) rotate(7) scale(1.14)">
+    <use href="#tile"/>
+    <rect x="-28" y="-20" width="56" height="40" rx="6" fill="#fff3df" stroke="#d9821a" stroke-width="3"/>
+    <path d="M-26 -16L0 4L26 -16" stroke="#d9821a" stroke-width="3"/>
+  </g>
+
+  <!-- 書類 -->
+  <g transform="translate(150 240) rotate(5) scale(1.14)">
+    <use href="#tile"/>
+    <path d="M-19 -27H7L20 -14V27H-19Z" fill="#eef1f6" stroke="#55657f" stroke-width="3"/>
+    <path d="M7 -27V-14H20" stroke="#55657f" stroke-width="3"/>
+    <path d="M-10 -3H11M-10 6H11M-10 15H3" stroke="#55657f" stroke-width="3"/>
+  </g>
+
+  <!-- チャット -->
+  <g transform="translate(294 232) rotate(-7) scale(1.14)">
+    <use href="#tile"/>
+    <path d="M-21 -24H6a7 7 0 0 1 7 7V1a7 7 0 0 1-7 7H-12L-20 15V8H-21a7 7 0 0 1-7-7V-17a7 7 0 0 1 7-7Z" fill="#e2f3dc" stroke="#2f8a4b" stroke-width="3"/>
+    <path d="M-17 -8h.01M-8 -8h.01M1 -8h.01" stroke="#2f8a4b" stroke-width="5"/>
+    <path d="M-2 4H22a6 6 0 0 1 6 6V22a6 6 0 0 1-6 6H18V34L11 28H-2a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6Z" fill="#f1f9dc" stroke="#6aa51c" stroke-width="3"/>
+  </g>
+</svg>

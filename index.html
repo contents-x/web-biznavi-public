@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ビズセールスナビ｜営業の記録を、次の一手に。営業支援サービス</title>
+  <meta name="description" content="ビズセールスナビ（ビズナビ）は、メール・電話・商談・議事録を顧客ごとの記録にまとめ、次にやることにつなげる営業支援サービスです。商談の前も、後も、忘れずに。">
+  <meta name="theme-color" content="#0F3B2E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ビズセールスナビ">
+  <meta property="og:title" content="ビズセールスナビ｜営業の記録を、次の一手に。">
+  <meta property="og:description" content="営業の記録を貯めて、次にやることを届ける。商談の前も、後も、忘れずに。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://bizsalesnavi.contentsx.jp/">
+  <!-- TODO: og:image（1200×630）の画像を作ったら追加する -->
+  <link rel="canonical" href="https://bizsalesnavi.contentsx.jp/">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // 動きの準備：動きを減らす設定の人には付けない。main.js が3秒以内に動かなければ外して、内容を必ず見せる
+    (function (root) {
+      if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+      root.classList.add("js-motion");
+      setTimeout(function () { if (!root.classList.contains("motion-ready")) root.classList.remove("js-motion"); }, 3000);
+    })(document.documentElement);
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <!-- アイコン（ページ内で使い回す） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 3.5 11.9 9l5.6 1.9-5.6 1.9L10 18.4 8.1 12.8 2.5 10.9 8.1 9z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="5" y="12" width="3" height="6" rx=".5"/><rect x="10.5" y="8" width="3" height="10" rx=".5"/><rect x="16" y="4" width="3" height="14" rx=".5"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.4 4.6a2.4 2.4 0 1 1 3.4 3.4l-.6.6 2.1 2.1a1.5 1.5 0 0 1 0 2.1l-2.1 2.1-.6-.6a2.4 2.4 0 1 0-3.4 3.4l.6.6-2.1 2.1a1.5 1.5 0 0 1-2.1 0l-2.1-2.1.6-.6a2.4 2.4 0 1 0-3.4-3.4l-.6.6-2.1-2.1a1.5 1.5 0 0 1 0-2.1l2.1-2.1.6.6a2.4 2.4 0 1 0 3.4-3.4l-.6-.6 2.1-2.1a1.5 1.5 0 0 1 2.1 0l2.1 2.1z"/></symbol>
+    <symbol id="i-file-pen" viewBox="0 0 24 24"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M13.4 15.6a1.5 1.5 0 1 0-3-3l-5 5a2 2 0 0 0-.5.9l-.8 2.8a.5.5 0 0 0 .6.6l2.9-.8a2 2 0 0 0 .8-.5z"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 18v-3M11 18v-6M16 18v-8"/><path d="m4 11 5-4 4 3 7-6"/><path d="M16 4h4v4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 8h7M14 8h7M3 16h11M18 16h3"/><circle cx="12" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="ビズセールスナビ トップへ">
+        <img class="brand__mark" src="assets/img/logo-mark.svg" alt="" width="40" height="40">
+        <span class="brand__text">
+          <span class="brand__name">ビズセールスナビ</span>
+          <span class="brand__en">営業支援サービス</span>
+        </span>
+      </a>
+
+      <button class="menu-button" type="button" data-toggle aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">
+        <svg class="icon icon--open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="メインメニュー" data-open="false">
+        <ul class="site-nav__list">
+          <!-- サイトナビゲーション（index.html・contact.html・about.html と同じ。直すときは3つそろえる）。
+               2026-11-09 に、ページがまだ無い項目（導入事例・料金・導入の流れ）を外した。
+               ページを作ったら、ビズナビとはと同じ形の <li> を足す（予定の飛び先：cases.html・pricing.html・flow.html） -->
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">ビズナビとは</a></li>
+          <li class="site-nav__item site-nav__item--cta"><a class="button button--primary" href="contact.html">お問い合わせ<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ul>
+      </nav>
+
+      <a class="button button--header" href="contact.html">お問い合わせ<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__ambient" aria-hidden="true">
+        <svg class="leaf leaf--tr" viewBox="0 0 200 200"><path d="M20 180C20 90 80 25 185 15C178 110 120 172 20 180Z"/></svg>
+        <svg class="leaf leaf--bl" viewBox="0 0 200 200"><path d="M20 180C20 90 80 25 185 15C178 110 120 172 20 180Z"/></svg>
+        <svg class="leaf leaf--br" viewBox="0 0 200 200"><path d="M20 180C20 90 80 25 185 15C178 110 120 172 20 180Z"/></svg>
+      </div>
+
+      <div class="hero__copy">
+        <p class="hero__eyebrow">AIで、営業はもっと前に進める。</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line">営業の記録を、</span>
+          <span class="hero__line"><span class="hero__accent">次の一手</span>に。</span>
+        </h1>
+        <p class="hero__lead"><span class="nw">メール・電話・商談・議事録が</span><span class="nw">顧客ごとの記録にまとまり、</span><span class="nw">ビズナビが読んで</span><span class="nw">「誰に・何を・いつ」を出します。</span><br class="br-wide"><span class="nw">人がやるのは、</span><span class="nw">確認することと、</span><span class="nw">会って話すこと。</span></p>
+
+        <div class="hero__actions">
+          <a class="button button--primary" href="contact.html?source=demo">デモを申し込む<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="button button--outline" href="contact.html">お問い合わせ</a>
+        </div>
+
+        <ul class="points" aria-label="ビズセールスナビの特徴">
+          <li class="point">
+            <svg class="icon point__icon" aria-hidden="true"><use href="#i-database"/></svg>
+            <span class="point__text"><strong>貯まる</strong><span>記録が顧客ごとに貯まる</span></span>
+          </li>
+          <li class="point">
+            <svg class="icon point__icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <span class="point__text"><strong>出す</strong><span>今日やることが出る</span></span>
+          </li>
+          <li class="point">
+            <svg class="icon point__icon" aria-hidden="true"><use href="#i-chart"/></svg>
+            <span class="point__text"><strong>測る</strong><span>途中の動きを数字に</span></span>
+          </li>
+        </ul>
+        <p class="soon-note hero__note">※AIの次の一手の提案と、途中の動きの指標は順次提供です。</p>
+      </div>
+
+      <figure class="hero__visual" aria-labelledby="mock-caption">
+        <div class="device">
+          <div class="app" aria-hidden="true">
+            <aside class="app-side">
+              <div class="app-side__brand">
+                <img src="assets/img/logo-mark.svg" alt="" width="26" height="26">
+                <span><span class="app-side__name">ビズナビ</span><span class="app-side__en">営業支援サービス</span></span>
+              </div>
+              <ul class="app-side__nav">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>サマリー</li>
+                <li class="is-active"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>会社</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>担当者</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>案件</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>活動</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>議事録</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>タスク</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>設定</li>
+              </ul>
+              <svg class="app-side__leaves" viewBox="0 0 160 220" aria-hidden="true">
+                <path class="lf1" d="M-20 230C-10 120 50 40 170 10C150 120 90 200 -20 230Z"/>
+                <path class="lf2" d="M10 240C30 160 80 100 170 80C150 170 100 220 10 240Z"/>
+              </svg>
+            </aside>
+
+            <div class="app-main">
+              <div class="app-top">
+                <span class="app-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>会社・担当者を検索</span>
+                <span class="app-user"><span class="avatar">山</span><span><span class="app-user__name">山田 太郎</span><span class="app-user__org">営業部</span></span></span>
+              </div>
+
+              <div class="app-head">
+                <span class="app-head__icon"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg></span>
+                <span class="app-head__text">
+                  <span class="app-head__name">サンプルテック株式会社</span>
+                  <span class="app-head__meta"><span>製造業</span><span>東京都</span><span>決算月 3月</span><span>予算申請時期 10月</span></span>
+                </span>
+                <span class="app-btn app-btn--solid"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>活動を追加</span>
+                <span class="app-btn app-btn--icon"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></span>
+              </div>
+
+              <div class="app-tabs"><span class="is-active">概要</span><span>活動・メール</span><span>案件</span><span>議事録</span></div>
+
+              <div class="app-body">
+                <section class="app-card app-timeline">
+                  <div class="app-card__head"><span class="app-card__title">最近の活動</span><span class="app-select">すべての活動<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></div>
+                  <ol class="tl">
+                    <li class="tl__item tl__item--now">
+                      <span class="tl__when">今日<br>10:00</span>
+                      <span class="tl__icon"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></span>
+                      <span class="tl__body"><span class="tl__type">オンライン商談</span><span class="tl__title">導入範囲と進め方の確認</span><span class="tl__note">2拠点での試験導入を前向きに検討。セキュリティの要件を確認したいとのこと。</span><span class="tl__people"><span class="avatar avatar--xs">山</span><span class="avatar avatar--xs avatar--alt">佐</span>山田 太郎 ほか2名</span></span>
+                    </li>
+                    <li class="tl__item">
+                      <span class="tl__when">10/2<br>14:00</span>
+                      <span class="tl__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+                      <span class="tl__body"><span class="tl__type">見積提出</span><span class="tl__title">見積書の送付</span><span class="tl__note">ご要望に合わせたプランで再見積りを送付しました。</span></span>
+                    </li>
+                    <li class="tl__item">
+                      <span class="tl__when">9/25<br>11:00</span>
+                      <span class="tl__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                      <span class="tl__body"><span class="tl__type">電話</span><span class="tl__title">導入に向けた課題のヒアリング</span><span class="tl__note">今のシステムの課題や、社内稟議の流れを確認。</span></span>
+                    </li>
+                    <li class="tl__item">
+                      <span class="tl__when">9/18<br>16:00</span>
+                      <span class="tl__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+                      <span class="tl__body"><span class="tl__type">訪問</span><span class="tl__title">初回のご提案</span><span class="tl__note">製品概要のご説明。次回、詳しいデモを予定。</span></span>
+                    </li>
+                    <li class="tl__item">
+                      <span class="tl__when">9/10<br>09:30</span>
+                      <span class="tl__icon"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span>
+                      <span class="tl__body"><span class="tl__type">問い合わせあり</span><span class="tl__title">ホームページからのお問い合わせ</span><span class="tl__note">生産管理の見直しについて相談したいとのこと。</span></span>
+                    </li>
+                  </ol>
+                  <span class="app-link">すべての活動を見る<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                </section>
+
+                <div class="app-col">
+                  <section class="app-card app-ai">
+                    <div class="app-card__head">
+                      <span class="app-ai__title"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>AIの次の一手の提案</span>
+                      <span class="app-tag">見積のフォロー</span>
+                    </div>
+                    <p class="app-ai__action">セキュリティの要件を確認し、予算申請に間に合うよう見積の内容を固めましょう。</p>
+                    <p class="app-ai__why"><span>なぜ今：</span>今日の商談で要件の確認を求められ、先方の予算申請時期（10月）が近づいています。</p>
+                    <p class="app-ai__evidence">根拠：議事録（今日の商談）「セキュリティの要件を確認したい」</p>
+                    <div class="app-ai__actions"><span class="app-btn app-btn--solid">採用</span><span class="app-btn">見送り</span><span class="app-btn">保留</span></div>
+                  </section>
+
+                  <section class="app-card app-deal">
+                    <div class="app-card__head"><span class="app-card__title">案件情報</span><span class="app-link">案件を開く<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+                    <div class="app-deal__name">生産管理システムの導入<span class="app-tag app-tag--stage">商談</span></div>
+                    <dl class="app-deal__facts">
+                      <div><dt>金額</dt><dd>¥2,400,000</dd></div>
+                      <div><dt>確度</dt><dd>80%</dd></div>
+                      <div><dt>導入予定時期</dt><dd>2027年4月</dd></div>
+                    </dl>
+                    <ol class="stages">
+                      <li class="is-done">種</li>
+                      <li class="is-done">話題</li>
+                      <li class="is-current">商談</li>
+                      <li>受注</li>
+                    </ol>
+                  </section>
+
+                  <section class="app-card app-tasks">
+                    <div class="app-card__head"><span class="app-card__title">タスク（3）</span><span class="app-link">すべて見る<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+                    <ul class="tasks">
+                      <li><span class="box"></span><span class="tasks__title">セキュリティ要件の資料を送る</span><span class="tasks__due tasks__due--soon">10/14（水）</span><span class="avatar avatar--xs">山</span></li>
+                      <li><span class="box"></span><span class="tasks__title">見積の内容を見直す</span><span class="tasks__due">10/16（金）</span><span class="avatar avatar--xs">山</span></li>
+                      <li class="is-done"><span class="box"><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg></span><span class="tasks__title">見積書の送付</span><span class="tasks__due">10/2（金）</span><span class="avatar avatar--xs avatar--alt">佐</span></li>
+                    </ul>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="hero__caption" id="mock-caption"><span class="visually-hidden">ビズナビの会社ページの表示例。最近の活動、AIによる次の一手の提案、案件情報、タスクが1つの画面に並びます。</span>画面はサンプルデータによる表示例です</figcaption>
+      </figure>
+
+      <a class="scroll-cue" href="#change" aria-label="次のセクションへ移動">
+        <span class="scroll-cue__text">SCROLL</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </a>
+    </section>
+
+    <!-- ②〜⑤の舞台（2026-10-19）。背景（.stage__bg）は画面に固定され、各セクションのカードや文字だけがその上を流れる。
+         左上の薄い大きな番号は、画面の上から40%の線にあるセクションの data-stage-num に切り替わる（main.js の「舞台」）。
+         参考：contentsx.jp のトップ（js/home-section-labels.js・css/home-sections.css）と同じ考え方 -->
+    <div class="stage" data-stage>
+      <div class="stage__track" aria-hidden="true">
+        <div class="stage__bg">
+          <svg class="stage__shapes" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <path d="M1600 0V420C1500 300 1380 190 1220 120C1120 76 1040 40 990 0Z" fill="#e6f4d3"/>
+            <path d="M1600 0V250C1540 170 1470 100 1380 50C1340 28 1310 12 1290 0Z" fill="#d7eebd" opacity=".7"/>
+            <path d="M0 1000V640C110 700 210 790 280 1000Z" fill="#e9f5dc"/>
+            <path d="M0 1000V820C60 850 110 910 130 1000Z" fill="#dcefc6" opacity=".8"/>
+          </svg>
+          <!-- 薄い大きな番号は一旦非表示（2026-10-19）。戻すときは下の hidden を外す -->
+          <div class="stage__nums" hidden>
+            <span class="stage__num" data-for="change">02</span>
+            <span class="stage__num" data-for="manga">CASE</span>
+            <span class="stage__num" data-for="features">03</span>
+            <span class="stage__num" data-for="grow">04</span>
+            <span class="stage__num" data-for="support">05</span>
+          </div>
+        </div>
+      </div>
+
+    <!-- ② ビズセールスナビで変わる営業 -->
+    <section class="change" id="change" data-stage-num="02" aria-labelledby="change-title">
+      <svg class="change__deco" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 0H470C330 46 170 140 0 300Z" fill="#eef8e4"/>
+        <path d="M0 0H250C170 34 80 92 0 170Z" fill="#e3f3d2" opacity=".75"/>
+        <path d="M1600 90C1500 250 1480 430 1600 600Z" fill="#eef8e4"/>
+        <path d="M1600 640C1500 720 1440 810 1400 900H1600Z" fill="#e8f5da"/>
+        <path d="M0 740C70 810 140 860 230 900H0Z" fill="#f1f9e9"/>
+      </svg>
+
+      <div class="change__inner">
+        <p class="section-label"><span class="section-label__num">02</span><span class="section-label__bar" aria-hidden="true"></span>ビズセールスナビで変わる営業</p>
+        <h2 class="change__title" id="change-title"><span class="nw">営業の</span><span class="nw"><span class="text-accent">「もったいない」</span>を、</span><span class="nw">なくしていく。</span></h2>
+        <p class="change__lead"><span class="nw"><span class="nw">記録はあるのに、</span><span class="nw">次の動きに</span><span class="nw">つながらない。</span></span><span class="nw"><span class="nw">やる気の問題ではなく、</span><span class="nw">仕組みの問題です。</span></span></p>
+
+        <ul class="change__cards">
+          <li class="ba-card">
+            <div class="ba-card__head">
+              <img class="ba-card__icon" src="assets/img/sec02/icon-documents.webp" alt="" width="200" height="187" loading="lazy" decoding="async">
+              <div>
+                <h3 class="ba-card__title">情報が散らばる</h3>
+                <p class="ba-card__problem"><span class="nw">メール・電話・</span><span class="nw">名刺・議事録はあるのに、</span><span class="nw">次に何をするかに</span><span class="nw">つながらない。</span></p>
+              </div>
+            </div>
+            <div class="ba">
+              <figure class="ba__panel ba__panel--before">
+                <span class="ba__label">Before</span>
+                <span class="ba__img"><img src="assets/img/sec02/before-scattered.svg" alt="" width="420" height="313" loading="lazy" decoding="async"></span>
+                <figcaption class="ba__text"><span class="nw">情報が</span><span class="nw">あちこちにあり、</span><span class="nw">必要な情報を</span><span class="nw">探すのが大変…</span></figcaption>
+              </figure>
+              <span class="ba__arrow" aria-hidden="true"><svg class="icon"><use href="#i-chevron-right"/></svg></span>
+              <figure class="ba__panel ba__panel--after">
+                <span class="ba__label">After</span>
+                <span class="ba__img"><img src="assets/img/sec02/after-profile.webp" alt="" width="420" height="304" loading="lazy" decoding="async"></span>
+                <figcaption class="ba__text"><span class="nw">メール・電話・</span><span class="nw">商談・議事録が、</span><span class="nw">顧客ごとに</span><span class="nw">時系列で残る。</span></figcaption>
+              </figure>
+            </div>
+          </li>
+
+          <li class="ba-card">
+            <div class="ba-card__head">
+              <img class="ba-card__icon" src="assets/img/sec02/icon-calendar.webp" alt="" width="200" height="180" loading="lazy" decoding="async">
+              <div>
+                <h3 class="ba-card__title">フォローを忘れる</h3>
+                <p class="ba-card__problem"><span class="nw">提案書を出したあと、</span><span class="nw">返事がないまま、</span><span class="nw">時間だけが</span><span class="nw">過ぎていく。</span></p>
+              </div>
+            </div>
+            <div class="ba">
+              <figure class="ba__panel ba__panel--before">
+                <span class="ba__label">Before</span>
+                <span class="ba__img"><img src="assets/img/sec02/before-troubled.webp" alt="" width="420" height="354" loading="lazy" decoding="async"></span>
+                <figcaption class="ba__text"><span class="nw">気づいた時には</span><br><span class="nw">もう遅い…</span></figcaption>
+              </figure>
+              <span class="ba__arrow" aria-hidden="true"><svg class="icon"><use href="#i-chevron-right"/></svg></span>
+              <figure class="ba__panel ba__panel--after">
+                <span class="ba__label">After</span>
+                <span class="ba__img"><img src="assets/img/sec02/after-notice.webp" alt="" width="420" height="240" loading="lazy" decoding="async"></span>
+                <figcaption class="ba__text"><span class="nw">提案のあとに</span><span class="nw">追う相手や</span><span class="nw">約束の日が、</span><span class="nw">やることの一覧に</span><span class="nw">期限の順で並ぶ。</span></figcaption>
+              </figure>
+            </div>
+          </li>
+
+          <li class="ba-card">
+            <div class="ba-card__head">
+              <img class="ba-card__icon" src="assets/img/sec02/icon-team.webp" alt="" width="200" height="168" loading="lazy" decoding="async">
+              <div>
+                <h3 class="ba-card__title">営業が属人化する</h3>
+                <p class="ba-card__problem"><span class="nw">訪問の件数は</span><span class="nw">分かっても、</span><span class="nw">その後に何を送ったか・</span><span class="nw">いつ追ったかは</span><span class="nw">本人しか知らない。</span></p>
+              </div>
+            </div>
+            <div class="ba">
+              <figure class="ba__panel ba__panel--before">
+                <span class="ba__label">Before</span>
+                <span class="ba__img ba__img--boxed"><img src="assets/img/sec02/before-question.webp" alt="" width="420" height="314" loading="lazy" decoding="async"></span>
+                <figcaption class="ba__text"><span class="nw">ノウハウが</span><span class="nw">個人に</span><span class="nw">閉じてしまう…</span></figcaption>
+              </figure>
+              <span class="ba__arrow" aria-hidden="true"><svg class="icon"><use href="#i-chevron-right"/></svg></span>
+              <figure class="ba__panel ba__panel--after">
+                <span class="ba__label">After</span>
+                <span class="ba__img"><img src="assets/img/sec02/after-team.webp" alt="" width="420" height="273" loading="lazy" decoding="async"></span>
+                <figcaption class="ba__text"><span class="nw">履歴と根拠が</span><span class="nw">引き継がれ、</span><span class="nw">担当が変わっても、</span><span class="nw">休んでも、</span><span class="nw">同じ動きができる。</span></figcaption>
+              </figure>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 漫画で見る（②と③の間。ビズ採用のホーム「制作実績」と同じく、表紙を押すとその場で全ページを読める）
+         ページ画像は assets/img/manga/p01〜p12.webp（design/manga-biznavi.pdf から tools/pdf-to-png.swift で書き出し）。
+         読み画面は下の <dialog id="mangaViewer">、開閉は assets/js/main.js の「漫画の読み画面」 -->
+    <section class="manga" id="manga" data-stage-num="CASE" aria-labelledby="manga-title">
+      <div class="manga__inner">
+        <div class="manga__head">
+          <p class="section-label"><span class="section-label__num">CASE</span><span class="section-label__bar" aria-hidden="true"></span>漫画で見る活用イメージ</p>
+          <h2 class="manga__title" id="manga-title"><span class="nw">受注を逃していた会社が、</span><span class="nw"><span class="text-accent">変わるまで。</span></span></h2>
+          <p class="manga__lead"><span class="nw">架空の設備会社を舞台に、</span><span class="nw">営業の記録が「次の一手」に</span><span class="nw">変わるまでを漫画で紹介します。</span></p>
+        </div>
+
+        <!-- 事例カード（ビズ採用の事例ページのカードと同じ形。数値の欄は、漫画に数字が無いので「Before／使った機能／After」にしている）。
+             実際の導入事例ができたら、同じ形のカードを並べる（見出しを「導入事例」に変えるのは、そのとき） -->
+        <article class="case-card">
+          <button class="case-card__media" type="button" data-manga-open aria-haspopup="dialog" aria-label="漫画を読む（全12ページ）">
+            <img src="assets/img/manga/case-p01.webp" alt="漫画の1ページ目。月末の営業会議で、失注の理由が「予算」「時期」「連絡なし」と報告される場面" width="560" height="856" loading="lazy" decoding="async">
+            <span class="case-card__read" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg>読む</span>
+          </button>
+          <div class="case-card__body">
+            <p class="case-card__tags"><span>設備業</span><span>漫画・全12ページ</span></p>
+            <h3 class="case-card__title">株式会社丸新設備<span>（架空の会社）</span></h3>
+            <p class="case-card__summary"><span class="nw">失注の理由は「予算」「時期」「連絡なし」。</span><span class="nw">担当者の記憶だけで追っていた案件を、</span><span class="nw">AIが示す「今日やること」で</span><span class="nw">追えるようになるまでの物語です。</span></p>
+            <dl class="case-card__points">
+              <div class="case-point">
+                <dt>Before</dt>
+                <dd><span class="nw">連絡の</span><span class="nw">タイミングを逃し、</span><span class="nw">他社に</span><span class="nw">先を越される</span></dd>
+              </div>
+              <div class="case-point case-point--feature">
+                <dt>使った機能</dt>
+                <dd><span class="nw">顧客ごとの</span><span class="nw">活動の記録と、</span><span class="nw">AIの</span><span class="nw">次の一手の提案</span><span class="nw">（順次提供）</span></dd>
+              </div>
+              <div class="case-point case-point--after">
+                <dt>After</dt>
+                <dd><span class="nw">やるべき事を、</span><span class="nw">やるべき</span><span class="nw">タイミングで</span></dd>
+              </div>
+            </dl>
+            <button class="case-card__more" type="button" data-manga-open aria-haspopup="dialog">漫画を読む<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </article>
+        <p class="manga__note">※漫画に登場する会社・人物はフィクションです。</p>
+      </div>
+
+      <!-- 読み画面（全画面・縦スクロール）。閉じる: × / 最後の「閉じる」/ Esc / 左右の暗い所 / スマホの「戻る」 -->
+      <dialog class="manga-viewer" id="mangaViewer" aria-labelledby="manga-viewer-title">
+        <div class="manga-viewer__bar">
+          <h2 class="manga-viewer__title" id="manga-viewer-title">漫画で見る活用イメージ｜受注を逃していた会社が、変わるまで。</h2>
+          <p class="manga-viewer__count">全12ページ</p>
+          <button class="manga-viewer__close" type="button" aria-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="manga-viewer__scroll" tabindex="0" role="region" aria-labelledby="manga-viewer-title">
+          <ol class="manga-viewer__pages"></ol>
+          <div class="manga-viewer__end">
+            <p class="manga-viewer__end-text">ビズナビの画面を、実際に見てみませんか？</p>
+            <div class="manga-viewer__end-actions">
+              <a class="button button--primary" href="contact.html?source=manga">デモを申し込む<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="manga-viewer__end-close" type="button">閉じる</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- ③ 主な機能 -->
+    <section class="features" id="features" data-stage-num="03" aria-labelledby="features-title">
+      <svg class="features__deco" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M1600 0V520C1520 380 1420 250 1240 160C1120 100 1040 50 1000 0Z" fill="#eef8e2"/>
+        <path d="M1600 0V300C1540 210 1480 140 1400 80C1360 50 1330 24 1310 0Z" fill="#e2f3cf" opacity=".7"/>
+        <path d="M0 0H360C250 30 130 90 0 190Z" fill="#f2f9ea"/>
+      </svg>
+
+      <div class="features__inner">
+        <p class="section-label"><span class="section-label__num">03</span><span class="section-label__bar" aria-hidden="true"></span>主な機能</p>
+        <h2 class="features__title" id="features-title"><span class="nw">営業に必要な機能が、</span><span class="nw"><span class="text-accent">ひとつ</span>に。</span></h2>
+        <p class="features__lead"><span class="nw"><span class="nw">顧客管理から案件管理、</span><span class="nw">活動記録、タスク管理、</span><span class="nw">AIによる次の一手の提案</span><span class="nw">（順次提供）まで。</span></span><span class="nw"><span class="nw">営業に必要な機能を、</span><span class="nw">シンプルに、</span><span class="nw">使いやすくまとめました。</span></span></p>
+
+        <div class="fx" data-fx>
+          <!-- 左：機能カード（押すと右の画面が切り替わる） -->
+          <ul class="fx-cards" aria-label="機能の一覧">
+            <li><button class="fx-card" type="button" data-feature="customer" aria-controls="fx-panel-customer" aria-pressed="true">
+              <span class="fx-card__head"><span class="fx-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="fx-card__title">顧客管理</span><svg class="icon fx-card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="fx-card__text"><span class="nw">顧客ごとに、</span><span class="nw">メール・電話・</span><span class="nw">商談・議事録が</span><span class="nw">時系列で残ります。</span></span>
+            </button></li>
+            <li><button class="fx-card" type="button" data-feature="deal" aria-controls="fx-panel-deal" aria-pressed="false">
+              <span class="fx-card__head"><span class="fx-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="fx-card__title">案件管理</span><svg class="icon fx-card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="fx-card__text"><span class="nw">案件の進捗や</span><span class="nw">ステータスを</span><span class="nw">直感的に管理。</span><span class="nw">営業状況を</span><span class="nw">把握できます。</span></span>
+            </button></li>
+            <li><button class="fx-card" type="button" data-feature="activity" aria-controls="fx-panel-activity" aria-pressed="false">
+              <span class="fx-card__head"><span class="fx-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><span class="fx-card__title">活動管理</span><svg class="icon fx-card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="fx-card__text"><span class="nw">予定が終わったら、</span><span class="nw">結果を入れると</span><span class="nw">そのまま</span><span class="nw">活動の記録になります。</span></span>
+            </button></li>
+            <li><button class="fx-card" type="button" data-feature="task" aria-controls="fx-panel-task" aria-pressed="false">
+              <span class="fx-card__head"><span class="fx-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="fx-card__title">タスク管理</span><svg class="icon fx-card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="fx-card__text"><span class="nw">議事録から取り出した</span><span class="nw">「やること」も、</span><span class="nw">同じ一覧に</span><span class="nw">並びます。</span></span>
+            </button></li>
+            <li><button class="fx-card" type="button" data-feature="ai" aria-controls="fx-panel-ai" aria-pressed="false">
+              <span class="fx-card__head"><span class="fx-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span><span class="fx-card__title"><span class="nw">AIの</span><span class="nw">次の一手</span><span class="soon">順次提供</span></span><svg class="icon fx-card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="fx-card__text"><span class="nw">今やるべき動きを</span><span class="nw">「誰に・何を・なぜ今」で</span><span class="nw">出します。</span><span class="nw">根拠の記録も</span><span class="nw">並びます。</span></span>
+            </button></li>
+            <li><button class="fx-card" type="button" data-feature="plugin" aria-controls="fx-panel-plugin" aria-pressed="false">
+              <span class="fx-card__head"><span class="fx-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg></span><span class="fx-card__title"><span class="nw">拡張機能</span><span class="nw fx-card__sub">（プラグイン）</span></span><svg class="icon fx-card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="fx-card__text"><span class="nw">業務に合わせて、</span><span class="nw">必要な機能だけを</span><span class="nw">追加できます。</span></span>
+            </button></li>
+          </ul>
+
+          <!-- 右：タブと画面 -->
+          <div class="fx-visual">
+            <div class="fx-tabs" role="tablist" aria-label="機能の画面">
+              <button class="fx-tab" type="button" role="tab" id="fx-tab-customer" data-feature="customer" aria-controls="fx-panel-customer" aria-selected="true">顧客管理</button>
+              <button class="fx-tab" type="button" role="tab" id="fx-tab-deal" data-feature="deal" aria-controls="fx-panel-deal" aria-selected="false" tabindex="-1">案件管理</button>
+              <button class="fx-tab" type="button" role="tab" id="fx-tab-activity" data-feature="activity" aria-controls="fx-panel-activity" aria-selected="false" tabindex="-1">活動管理</button>
+              <button class="fx-tab" type="button" role="tab" id="fx-tab-task" data-feature="task" aria-controls="fx-panel-task" aria-selected="false" tabindex="-1">タスク管理</button>
+              <button class="fx-tab" type="button" role="tab" id="fx-tab-ai" data-feature="ai" aria-controls="fx-panel-ai" aria-selected="false" tabindex="-1">AIの次の一手</button>
+              <button class="fx-tab" type="button" role="tab" id="fx-tab-plugin" data-feature="plugin" aria-controls="fx-panel-plugin" aria-selected="false" tabindex="-1">拡張機能</button>
+            </div>
+
+            <figure class="fx-frame" aria-describedby="fx-caption">
+              <div class="fx-app">
+                <aside class="fx-side" aria-hidden="true">
+                  <div class="fx-side__brand"><img src="assets/img/logo-mark.svg" alt="" width="24" height="24"><span><span class="fx-side__name">ビズナビ</span><span class="fx-side__en">営業支援サービス</span></span></div>
+                  <ul class="fx-side__nav">
+                    <li data-nav="ai"><svg class="icon"><use href="#i-dashboard"/></svg>サマリー</li>
+                    <li data-nav="customer" class="is-active"><svg class="icon"><use href="#i-building"/></svg>会社</li>
+                    <li><svg class="icon"><use href="#i-user"/></svg>担当者</li>
+                    <li data-nav="deal"><svg class="icon"><use href="#i-briefcase"/></svg>案件</li>
+                    <li data-nav="activity"><svg class="icon"><use href="#i-message"/></svg>活動</li>
+                    <li><svg class="icon"><use href="#i-file"/></svg>議事録</li>
+                    <li data-nav="task"><svg class="icon"><use href="#i-check"/></svg>タスク</li>
+                    <li data-nav="plugin"><svg class="icon"><use href="#i-settings"/></svg>設定</li>
+                  </ul>
+                </aside>
+                <div class="fx-main">
+                  <div class="fx-top" aria-hidden="true"><span class="fx-search"><svg class="icon"><use href="#i-search"/></svg>会社・担当者を検索</span><span class="fx-user"><span class="avatar avatar--xs">山</span>山田 太郎</span></div>
+
+                  <!-- 顧客管理：会社のページ -->
+                  <div class="fx-panel" role="tabpanel" id="fx-panel-customer" aria-labelledby="fx-tab-customer">
+                    <p class="visually-hidden">会社のページの表示例。基本情報、担当者、進行中の案件、最新の活動が1つのページにまとまります。</p>
+                    <div class="fx-view" aria-hidden="true">
+                      <div class="fx-co">
+                        <span class="fx-co__icon"><svg class="icon"><use href="#i-building"/></svg></span>
+                        <span class="fx-co__text"><span class="fx-co__name">サンプルテック株式会社</span><span class="fx-co__tags"><span class="fx-chip">製造業</span><span class="fx-chip">東京都</span><span class="fx-co__url">https://example.com</span></span></span>
+                      </div>
+                      <div class="fx-subtabs"><span class="is-active">概要</span><span>活動・メール</span><span>案件</span><span>議事録</span></div>
+                      <div class="fx-grid2">
+                        <div class="fx-stack">
+                          <section class="fx-card2"><p class="fx-card2__title">基本情報</p>
+                            <dl class="fx-dl"><div><dt>会社名</dt><dd>サンプルテック株式会社</dd></div><div><dt>業種</dt><dd>製造業</dd></div><div><dt>住所</dt><dd>東京都千代田区…</dd></div><div><dt>電話</dt><dd>03-0000-0000</dd></div><div><dt>決算月</dt><dd>3月</dd></div><div><dt>予算申請時期</dt><dd>10月</dd></div></dl>
+                          </section>
+                          <section class="fx-card2 fx-hide-sp"><p class="fx-card2__title">担当者（2名）</p>
+                            <div class="fx-person"><span class="avatar avatar--xs">山</span><span><b>山田 太郎 様</b><small>生産管理部 部長</small></span></div>
+                            <div class="fx-person"><span class="avatar avatar--xs avatar--alt">佐</span><span><b>佐藤 花子 様</b><small>情報システム課</small></span></div>
+                          </section>
+                        </div>
+                        <div class="fx-stack">
+                          <section class="fx-card2"><p class="fx-card2__title">進行中の案件（2件）<span class="fx-more">すべて見る</span></p>
+                            <div class="fx-deal"><span><b>生産管理システムの導入</b><small>見積額 240万円 · 想定導入時期 2027年4月</small></span><span class="fx-stage fx-stage--talk">商談</span></div>
+                            <div class="fx-deal"><span><b>保守サポートの更新</b><small>見積額 60万円 · 想定導入時期 2027年1月</small></span><span class="fx-stage fx-stage--topic">話題</span></div>
+                          </section>
+                          <section class="fx-card2 fx-hide-sp"><p class="fx-card2__title">最新の活動<span class="fx-more">すべて見る</span></p>
+                            <ol class="fx-tl">
+                              <li><span class="fx-tl__when">今日 10:00</span><span class="fx-tl__icon"><svg class="icon"><use href="#i-video"/></svg></span><span><b>オンライン商談</b><small>導入範囲と進め方の確認</small></span></li>
+                              <li><span class="fx-tl__when">10/2 14:00</span><span class="fx-tl__icon"><svg class="icon"><use href="#i-file"/></svg></span><span><b>見積提出</b><small>再見積りを送付</small></span></li>
+                              <li><span class="fx-tl__when">9/25 11:00</span><span class="fx-tl__icon"><svg class="icon"><use href="#i-phone"/></svg></span><span><b>電話</b><small>導入に向けた課題のヒアリング</small></span></li>
+                            </ol>
+                          </section>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 案件管理：案件の一覧 -->
+                  <div class="fx-panel" role="tabpanel" id="fx-panel-deal" aria-labelledby="fx-tab-deal" hidden>
+                    <p class="visually-hidden">案件の一覧の表示例。ステージ、確度、見積額、想定導入時期、次アクションを一覧で確認できます。</p>
+                    <div class="fx-view" aria-hidden="true">
+                      <div class="fx-bar"><span class="fx-h">案件</span><span class="fx-search fx-search--sm"><svg class="icon"><use href="#i-search"/></svg>会社名・案件名で検索</span><span class="fx-filter">ステージ：すべて<svg class="icon"><use href="#i-chevron"/></svg></span></div>
+                      <table class="fx-table fx-table--deal">
+                        <thead><tr><th style="width:96px">会社名</th><th>案件名</th><th style="width:66px">ステージ</th><th class="fx-sub" style="width:46px">確度</th><th style="width:66px">見積額</th><th class="fx-sub" style="width:84px">想定導入時期</th><th class="fx-sub">次アクション</th></tr></thead>
+                        <tbody>
+                          <tr><td>サンプルテック</td><td>生産管理システムの導入</td><td><span class="fx-stage fx-stage--talk">商談</span></td><td class="fx-sub">80%</td><td>240万円</td><td class="fx-sub">2027年4月</td><td class="fx-sub">セキュリティ資料を送る</td></tr>
+                          <tr><td>サンプル物流</td><td>配車管理の導入</td><td><span class="fx-stage fx-stage--topic">話題</span></td><td class="fx-sub">50%</td><td>180万円</td><td class="fx-sub">2027年上期</td><td class="fx-sub">予算時期に再提案</td></tr>
+                          <tr><td>サンプル商事</td><td>年間保守の更新</td><td><span class="fx-stage fx-stage--talk">商談</span></td><td class="fx-sub">80%</td><td>60万円</td><td class="fx-sub">2026年12月</td><td class="fx-sub">更新条件の確認</td></tr>
+                          <tr><td>サンプル建設</td><td>現場管理アプリ</td><td><span class="fx-stage fx-stage--seed">種</span></td><td class="fx-sub">10%</td><td>—</td><td class="fx-sub">未定</td><td class="fx-sub">次回の打ち合わせ設定</td></tr>
+                          <tr><td>サンプル食品</td><td>受発注の見直し</td><td><span class="fx-stage fx-stage--won">受注</span></td><td class="fx-sub">成約</td><td>320万円</td><td class="fx-sub">2026年11月</td><td class="fx-sub">—</td></tr>
+                        </tbody>
+                      </table>
+                      <p class="fx-note">ステージは 種 → 話題 → 商談 → 受注・失注 の順に進みます。</p>
+                    </div>
+                  </div>
+
+                  <!-- 活動管理：活動の一覧 -->
+                  <div class="fx-panel" role="tabpanel" id="fx-panel-activity" aria-labelledby="fx-tab-activity" hidden>
+                    <p class="visually-hidden">活動の一覧の表示例。商談・訪問・電話・メールなどの記録を、日時・会社・案件と一緒に確認できます。</p>
+                    <div class="fx-view" aria-hidden="true">
+                      <div class="fx-bar"><span class="fx-h">活動</span><span class="fx-search fx-search--sm"><svg class="icon"><use href="#i-search"/></svg>会社名で検索</span><span class="fx-btn"><svg class="icon"><use href="#i-plus"/></svg>通常の活動を登録</span></div>
+                      <table class="fx-table fx-table--activity">
+                        <thead><tr><th style="width:80px">日時</th><th style="width:108px">種別</th><th style="width:96px">会社</th><th class="fx-sub" style="width:100px">担当者・参加者</th><th class="fx-sub">案件</th><th>メモ</th></tr></thead>
+                        <tbody>
+                          <tr><td>今日 10:00</td><td><span class="fx-type"><svg class="icon"><use href="#i-video"/></svg>オンライン商談</span></td><td>サンプルテック</td><td class="fx-sub">山田 様 ほか2名</td><td class="fx-sub">生産管理システムの導入</td><td>導入範囲と進め方の確認</td></tr>
+                          <tr><td>10/10 15:30</td><td><span class="fx-type"><svg class="icon"><use href="#i-pin"/></svg>訪問</span></td><td>サンプル商事</td><td class="fx-sub">鈴木 様</td><td class="fx-sub">年間保守の更新</td><td>更新条件のすり合わせ</td></tr>
+                          <tr><td>10/9 11:00</td><td><span class="fx-type"><svg class="icon"><use href="#i-phone"/></svg>電話</span></td><td>サンプル物流</td><td class="fx-sub">田中 様</td><td class="fx-sub">配車管理の導入</td><td>来期の予算時期を確認</td></tr>
+                          <tr><td>10/2 14:00</td><td><span class="fx-type"><svg class="icon"><use href="#i-file"/></svg>見積提出</span></td><td>サンプルテック</td><td class="fx-sub">山田 様</td><td class="fx-sub">生産管理システムの導入</td><td>再見積りを送付</td></tr>
+                          <tr><td>9/30 09:30</td><td><span class="fx-type"><svg class="icon"><use href="#i-message"/></svg>メール</span></td><td>サンプル建設</td><td class="fx-sub">高橋 様</td><td class="fx-sub">—</td><td>資料のお礼と次回の候補日</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- タスク管理：タスクの一覧 -->
+                  <div class="fx-panel" role="tabpanel" id="fx-panel-task" aria-labelledby="fx-tab-task" hidden>
+                    <p class="visually-hidden">タスクの一覧の表示例。活動予定・議事録のタスク・案件のネクストフォローが1か所に集まり、期限で絞り込めます。</p>
+                    <div class="fx-view" aria-hidden="true">
+                      <div class="fx-bar"><span class="fx-h">タスク</span><span class="fx-pills"><span class="is-active">すべて</span><span>期限超過</span><span>今日</span><span>今週</span><span class="fx-sub">あとで</span></span></div>
+                      <table class="fx-table fx-table--task">
+                        <thead><tr><th style="width:30px"></th><th>タスク名</th><th class="fx-sub" style="width:98px">種類</th><th class="fx-sub">関連先</th><th style="width:88px">期限</th><th class="fx-sub" style="width:52px">担当者</th></tr></thead>
+                        <tbody>
+                          <tr><td><span class="box"></span></td><td>導入事例の資料を送る</td><td class="fx-sub">手動追加</td><td class="fx-sub">サンプル建設</td><td class="fx-due fx-due--over">期限超過 1日</td><td class="fx-sub"><span class="avatar avatar--xs">山</span></td></tr>
+                          <tr><td><span class="box"></span></td><td>更新条件の確認</td><td class="fx-sub">ネクストフォロー</td><td class="fx-sub">サンプル商事 / 年間保守の更新</td><td class="fx-due fx-due--today">今日</td><td class="fx-sub"><span class="avatar avatar--xs">山</span></td></tr>
+                          <tr><td><span class="box"></span></td><td>セキュリティ要件の資料を送る</td><td class="fx-sub">議事録</td><td class="fx-sub">サンプルテック / 生産管理システムの導入</td><td class="fx-due">10/14（水）</td><td class="fx-sub"><span class="avatar avatar--xs">山</span></td></tr>
+                          <tr><td><span class="box"></span></td><td>現場の見学に訪問</td><td class="fx-sub">活動予定</td><td class="fx-sub">サンプル物流</td><td class="fx-due">10/16（金）</td><td class="fx-sub"><span class="avatar avatar--xs avatar--alt">佐</span></td></tr>
+                          <tr class="is-done"><td><span class="box"><svg class="icon"><use href="#i-tick"/></svg></span></td><td>見積書の送付</td><td class="fx-sub">議事録</td><td class="fx-sub">サンプルテック / 生産管理システムの導入</td><td class="fx-due">10/2（金）</td><td class="fx-sub"><span class="avatar avatar--xs avatar--alt">佐</span></td></tr>
+                        </tbody>
+                      </table>
+                      <p class="fx-note">活動予定・議事録のタスク・案件のネクストフォローが、ここに集まります。</p>
+                    </div>
+                  </div>
+
+                  <!-- AIの次の一手：今の対応候補 -->
+                  <div class="fx-panel" role="tabpanel" id="fx-panel-ai" aria-labelledby="fx-tab-ai" hidden>
+                    <p class="visually-hidden">AIの提案の表示例。なぜ今・なぜこの会社かの理由と根拠の記録が示され、採用・見送り・保留は担当者が選びます。</p>
+                    <div class="fx-view fx-ai" aria-hidden="true">
+                      <section class="fx-card2 fx-ai__list fx-hide-sp"><p class="fx-card2__title">今の対応候補・確認事項</p>
+                        <div class="fx-cand is-active"><b>サンプルテック / 生産管理システムの導入</b><small>見積のフォロー · 2026-10-14</small></div>
+                        <div class="fx-cand"><b>サンプル物流 / 配車管理の導入</b><small>予算時期の再提案 · 2026-10-20</small></div>
+                        <div class="fx-cand"><b>サンプル商事 / 年間保守の更新</b><small>契約更新 · 2026-11-01</small></div>
+                        <div class="fx-cand"><b>サンプル建設</b><small>商談後の未整理確認</small></div>
+                      </section>
+                      <section class="fx-card2 fx-ai__detail">
+                        <p class="fx-ai__head"><span class="fx-ai__title"><svg class="icon"><use href="#i-sparkle"/></svg>見積のフォロー</span><span class="fx-chip">提案</span></p>
+                        <p class="fx-ai__label">なぜ今・なぜこの会社</p>
+                        <p class="fx-ai__co">サンプルテック株式会社 / 生産管理システムの導入 / 山田 様</p>
+                        <p class="fx-ai__why">10/2に見積を送付し、先方の予算申請時期（10月）が近づいています。今日の商談で、セキュリティの要件を確認したいとの話がありました。</p>
+                        <p class="fx-ai__evidence">根拠：議事録（今日の商談）「セキュリティの要件を確認したい」</p>
+                        <div class="fx-ai__actions"><span class="fx-btn fx-btn--solid">採用</span><span class="fx-btn fx-btn--line">見送り</span><span class="fx-btn fx-btn--line">保留</span></div>
+                        <p class="fx-ai__reasons-label">見送る理由（1件の見送りで会社全体のルールは変わりません）</p>
+                        <p class="fx-ai__reasons"><span>情報が古い</span><span>既に対応済み</span><span>タイミングが違う</span><span>商材が違う</span><span>相手に連絡すべきでない</span><span>その他</span></p>
+                      </section>
+                    </div>
+                  </div>
+
+                  <!-- 拡張機能：設定の追加機能 -->
+                  <div class="fx-panel" role="tabpanel" id="fx-panel-plugin" aria-labelledby="fx-tab-plugin" hidden>
+                    <p class="visually-hidden">設定の追加機能の表示例。ホームページ連携・架電・外部スタッフ・採用管理などを、会社ごとにONとOFFで切り替えられます。OFFにしても登録したデータは消えません。</p>
+                    <div class="fx-view" aria-hidden="true">
+                      <div class="fx-bar"><span class="fx-h">設定 <span class="fx-crumb">› 追加機能</span></span></div>
+                      <p class="fx-lead2">会社ごとに、必要な機能だけをONにできます。OFFにしても、登録したデータは消えません。</p>
+                      <div class="fx-plugins">
+                        <div class="fx-plugin"><span class="fx-plugin__text"><b>ホームページ連携</b><small>お問い合わせ・資料ダウンロード・セミナー申込を受信箱で受け取る</small></span><span class="fx-switch is-on"><span></span></span></div>
+                        <div class="fx-plugin"><span class="fx-plugin__text"><b>架電</b><small>架電リストの取り込み・発信・結果の記録</small></span><span class="fx-switch is-on"><span></span></span></div>
+                        <div class="fx-plugin"><span class="fx-plugin__text"><b>外部スタッフ</b><small>外部スタッフの管理・案件へのアサイン・面談の記録</small></span><span class="fx-switch"><span></span></span></div>
+                        <div class="fx-plugin"><span class="fx-plugin__text"><b>採用管理</b><small>応募者の登録・面接の予定と記録・評価</small></span><span class="fx-switch"><span></span></span></div>
+                      </div>
+                      <p class="fx-note">切り替えられるのは管理者だけです。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+            <p class="fx-caption" id="fx-caption">画面はサンプルデータによる表示例です</p>
+          </div>
+        </div>
+        <!-- 「すべての機能を見る」ボタンは、遷移先のページができてから置く -->
+      </div>
+    </section>
+
+    <!-- ④ 使うほど育つ -->
+    <section class="grow" id="grow" data-stage-num="04" aria-labelledby="grow-title">
+      <svg class="grow__deco" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 0H420C300 50 160 150 0 330Z" fill="#eef8e3"/>
+        <path d="M1600 0H1200C1330 60 1480 170 1600 360Z" fill="#eef8e3"/>
+        <path d="M1600 560C1530 680 1500 790 1490 900H1600Z" fill="#f1f9ea"/>
+      </svg>
+
+      <div class="grow__inner">
+        <p class="section-label"><span class="section-label__num">04</span><span class="section-label__bar" aria-hidden="true"></span>使うほど育つ</p>
+        <h2 class="grow__title" id="grow-title"><span class="nw">記録が増えるほど、</span><span class="nw text-accent">次の営業が強くなる。</span></h2>
+        <p class="grow__lead"><span class="nw"><span class="nw">使い続けるほど、</span><span class="nw">御社の売れ方に合った</span><span class="nw">判断へ。</span></span><span class="nw"><span class="nw">受注した案件と</span><span class="nw">失注した案件の動き方を、</span><span class="nw">御社のデータで</span><span class="nw">突き合わせる仕組みを、</span><span class="nw">順次提供します。</span></span></p>
+
+        <!-- 4つのステップ -->
+        <ol class="grow-steps">
+          <li class="grow-step">
+            <span class="grow-step__num">01</span>
+            <svg class="icon grow-step__icon" aria-hidden="true"><use href="#i-database"/></svg>
+            <h3 class="grow-step__title">貯まる</h3>
+            <p class="grow-step__text"><span class="nw">メール・電話・</span><span class="nw">商談・議事録が、</span><span class="nw">顧客ごとに時系列で</span><span class="nw">残ります。</span><span class="nw">人が入れるのは、</span><span class="nw">会ったあとの結果が</span><span class="nw">中心です。</span></p>
+          </li>
+          <li class="grow-step">
+            <span class="grow-step__num">02</span>
+            <svg class="icon grow-step__icon" aria-hidden="true"><use href="#i-cpu"/></svg>
+            <h3 class="grow-step__title">学ぶ<span class="soon">順次提供</span></h3>
+            <p class="grow-step__text"><span class="nw">受注した案件と</span><span class="nw">失注した案件の</span><span class="nw">動き方を、</span><span class="nw">御社のデータから</span><span class="nw">突き合わせます。</span></p>
+          </li>
+          <li class="grow-step">
+            <span class="grow-step__num">03</span>
+            <svg class="icon grow-step__icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <h3 class="grow-step__title">出す<span class="soon">順次提供</span></h3>
+            <p class="grow-step__text"><span class="nw">顧客ごとに、</span><span class="nw">今やるべき動きを</span><span class="nw">「誰に・何を・</span><span class="nw">なぜ今」で</span><span class="nw">出します。</span></p>
+          </li>
+          <li class="grow-step">
+            <span class="grow-step__num">04</span>
+            <svg class="icon grow-step__icon" aria-hidden="true"><use href="#i-trend"/></svg>
+            <h3 class="grow-step__title">測る<span class="soon">順次提供</span></h3>
+            <p class="grow-step__text"><span class="nw">出した動きが</span><span class="nw">どれだけ実行されたかを、</span><span class="nw">新しい指標で</span><span class="nw">追います。</span></p>
+          </li>
+        </ol>
+
+        <!-- 情報が集まる → AIが活用する → 次の行動が分かる -->
+        <figure class="grow-visual" aria-labelledby="grow-visual-caption">
+          <figcaption class="visually-hidden" id="grow-visual-caption">メール・電話と商談・議事録の情報がビズナビの会社一覧に集まり、AIが次の一手（フォローメール、次回の提案の準備、キーパーソンへの同席の依頼）を提案する流れの図。画面はサンプルデータによる表示例です。</figcaption>
+
+          <svg class="grow-lines" viewBox="0 0 1480 360" aria-hidden="true" focusable="false">
+            <path d="M322 60C392 60 392 150 452 150"/>
+            <path d="M252 182H452"/>
+            <path d="M322 304C392 304 392 214 452 214"/>
+            <path d="M1002 182H1052M1052 125V285M1052 125H1104M1052 205H1104M1052 285H1104"/>
+            <path class="grow-lines__spark" d="M1084 4l4 16M1104 0l-4 17M1122 10l-12 13"/>
+          </svg>
+
+          <ul class="grow-sources" aria-hidden="true">
+            <li class="grow-source grow-source--a"><span class="grow-source__icon"><svg class="icon"><use href="#i-mail"/></svg></span><span class="grow-source__body"><b>メール</b><i></i><i></i></span></li>
+            <li class="grow-source grow-source--b"><span class="grow-source__icon"><svg class="icon"><use href="#i-phone"/></svg></span><span class="grow-source__body"><b>電話・商談</b><i></i><i></i></span></li>
+            <li class="grow-source grow-source--c"><span class="grow-source__icon"><svg class="icon"><use href="#i-file"/></svg></span><span class="grow-source__body"><b>議事録</b><i></i><i></i></span></li>
+          </ul>
+
+          <div class="grow-laptop" aria-hidden="true">
+            <div class="grow-laptop__screen">
+              <div class="gl-app">
+                <div class="gl-side">
+                  <div class="gl-side__brand"><img src="assets/img/logo-mark.svg" alt="" width="18" height="18"><span>ビズナビ<small>営業支援サービス</small></span></div>
+                  <ul>
+                    <li><svg class="icon"><use href="#i-dashboard"/></svg>サマリー</li>
+                    <li class="is-active"><svg class="icon"><use href="#i-building"/></svg>会社</li>
+                    <li><svg class="icon"><use href="#i-user"/></svg>担当者</li>
+                    <li><svg class="icon"><use href="#i-briefcase"/></svg>案件</li>
+                    <li><svg class="icon"><use href="#i-message"/></svg>活動</li>
+                    <li><svg class="icon"><use href="#i-file"/></svg>議事録</li>
+                    <li><svg class="icon"><use href="#i-check"/></svg>タスク</li>
+                    <li><svg class="icon"><use href="#i-settings"/></svg>設定</li>
+                  </ul>
+                </div>
+                <div class="gl-main">
+                  <div class="gl-top"><span class="gl-search"><svg class="icon"><use href="#i-search"/></svg>会社・担当者を検索</span><span class="avatar avatar--xs">山</span></div>
+                  <div class="gl-head"><b>会社</b><span class="gl-btn"><svg class="icon"><use href="#i-plus"/></svg>会社を追加</span></div>
+                  <table class="gl-table">
+                    <thead><tr><th>会社名</th><th>先方担当者</th><th class="gl-sub">業種</th><th>最終接触</th></tr></thead>
+                    <tbody>
+                      <tr><td>サンプルテック株式会社</td><td><span class="avatar avatar--xs">山</span>山田 太郎</td><td class="gl-sub">製造業</td><td>10/11</td></tr>
+                      <tr><td>サンプル商事株式会社</td><td><span class="avatar avatar--xs avatar--alt">鈴</span>鈴木 美咲</td><td class="gl-sub">卸売</td><td>10/10</td></tr>
+                      <tr><td>サンプル物流株式会社</td><td><span class="avatar avatar--xs">田</span>田中 一郎</td><td class="gl-sub">運輸・物流</td><td>10/9</td></tr>
+                      <tr><td>サンプル建設株式会社</td><td><span class="avatar avatar--xs avatar--alt">高</span>高橋 健</td><td class="gl-sub">建設</td><td>9/30</td></tr>
+                      <tr><td>サンプル食品株式会社</td><td><span class="avatar avatar--xs">佐</span>佐藤 花子</td><td class="gl-sub">食品</td><td>9/24</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="grow-laptop__base"></div>
+          </div>
+
+          <section class="grow-ai" aria-hidden="true">
+            <p class="grow-ai__head"><span class="grow-ai__title"><svg class="icon"><use href="#i-sparkle"/></svg>AIの次の一手</span><span class="grow-ai__more">詳細を見る<svg class="icon"><use href="#i-arrow"/></svg></span></p>
+            <ul class="grow-ai__list">
+              <li><span class="grow-ai__icon"><svg class="icon"><use href="#i-mail"/></svg></span><span class="grow-ai__text"><b>フォローメールを送る</b><small>見積の送付から7日がたっています</small></span><svg class="icon grow-ai__chev"><use href="#i-chevron-right"/></svg></li>
+              <li><span class="grow-ai__icon"><svg class="icon"><use href="#i-calendar"/></svg></span><span class="grow-ai__text"><b>次回の提案を準備する</b><small>予算申請時期（10月）が近づいています</small></span><svg class="icon grow-ai__chev"><use href="#i-chevron-right"/></svg></li>
+              <li><span class="grow-ai__icon"><svg class="icon"><use href="#i-users"/></svg></span><span class="grow-ai__text"><b>キーパーソンに同席を依頼する</b><small>議事録に「上長にも説明が必要」とあります</small></span><svg class="icon grow-ai__chev"><use href="#i-chevron-right"/></svg></li>
+            </ul>
+          </section>
+        </figure>
+        <p class="grow__caption">画面はサンプルデータによる表示例です。AIの提案は、記録の内容をもとに出る候補で、採用するかどうかは担当者が決めます。<br class="br-pc">「学ぶ」「出す」「測る」は順次提供です。</p>
+      </div>
+    </section>
+
+    <!-- ⑤ 導入・ご相談 -->
+    <section class="start" id="support" data-stage-num="05" aria-labelledby="start-title">
+      <svg class="start__deco" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 0H250C238 150 140 248 0 272Z" fill="#eef8e2"/>
+        <path d="M1600 0V260C1520 160 1420 70 1290 0Z" fill="#f3faea"/>
+        <path d="M1600 680C1520 712 1478 790 1462 900H1600Z" fill="#e8f6d6"/>
+      </svg>
+
+      <div class="start__inner">
+        <p class="section-label"><span class="section-label__num">05</span><span class="section-label__bar" aria-hidden="true"></span>導入・ご相談</p>
+        <h2 class="start__title" id="start-title"><span class="nw">ビズセールスナビを、</span><span class="nw text-accent">あなたの営業に。</span></h2>
+        <p class="start__lead"><span class="nw">御社に合わせるのは</span><span class="nw">設定であり、</span><span class="nw">開発ではありません。</span></p>
+
+        <ol class="start-steps">
+          <li class="start-step">
+            <p class="start-step__num">STEP 01</p>
+            <div class="start-step__head">
+              <span class="start-step__icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+              <h3 class="start-step__title">聞き取り</h3>
+            </div>
+            <p class="start-step__text"><span class="nw">取り扱う商品と</span><span class="nw">営業の進め方を</span><span class="nw">確認します。</span></p>
+          </li>
+          <li class="start-step">
+            <p class="start-step__num">STEP 02</p>
+            <div class="start-step__head">
+              <span class="start-step__icon"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span>
+              <h3 class="start-step__title"><span class="nw">設定・</span><span class="nw">データ移行</span></h3>
+            </div>
+            <p class="start-step__text"><span class="nw">項目や段階の名称を</span><span class="nw">御社に合わせ、</span><span class="nw">今の管理表から</span><span class="nw">データを移します。</span></p>
+          </li>
+          <li class="start-step">
+            <p class="start-step__num">STEP 03</p>
+            <div class="start-step__head">
+              <span class="start-step__icon"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></span>
+              <h3 class="start-step__title"><span class="nw">研修・</span><span class="nw">運用開始</span></h3>
+            </div>
+            <p class="start-step__text"><span class="nw">全員で90分の研修。</span><span class="nw">覚える画面は</span><span class="nw">1つだけです。</span><span class="nw">30日目・90日目に</span><span class="nw">運用を確認し、</span><span class="nw">以降は月1回の定例で</span><span class="nw">支援します。</span></p>
+          </li>
+        </ol>
+
+        <div class="cta-band" id="demo">
+          <div class="cta-band__text" id="contact">
+            <h3 class="cta-band__title"><span class="nw">まずは、</span><span class="nw">ビズセールスナビを</span><span class="nw">見てみませんか？</span></h3>
+            <p class="cta-band__lead"><span class="nw">ご契約の前に、</span><span class="nw">今の管理表を拝見して、</span><span class="nw">仮の画面をお作りします。</span><span class="nw">まずは、お気軽にご相談ください。</span></p>
+          </div>
+          <a class="button button--primary cta-band__button" href="contact.html?source=demo">デモを申し込む<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <!-- 固定の「お問い合わせ」（右下）。ファーストビューを過ぎると出て、最後の CTA 帯とフッターが見えている間は隠れる（main.js） -->
+  <a class="float-cta" href="contact.html" data-float-cta>
+    <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+    <span>お問い合わせ</span>
+  </a>
+
+  <!-- 共通フッター（index.html・contact.html・about.html で同じ。直すときは3つそろえる） -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="site-footer__logo" href="#top" aria-label="ビズセールスナビ トップへ">
+            <img src="assets/img/logo-mark.svg" alt="" width="40" height="40">
+            <span class="site-footer__name">ビズセールスナビ<span>営業支援サービス</span></span>
+          </a>
+          <p class="site-footer__tagline">営業の記録を、次の一手に。</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="フッターのメニュー">
+          <!-- フッターの項目（2026-10-23 に構成を変更）。2026-11-09 に、ページがまだ無い項目（よくある質問・セキュリティ・利用規約）を外した。
+               ページを作ったら、お問い合わせと同じ形の <li> を足す（予定の飛び先：faq.html・security.html・terms.html。index.html・contact.html・about.html の3つ） -->
+          <ul class="site-footer__links">
+            <li><a href="https://contentsx.jp/company" target="_blank" rel="noopener">会社概要<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="visually-hidden">（新しいタブで開きます）</span></a></li>
+            <li><a href="contact.html">お問い合わせ</a></li>
+            <li><a href="https://contentsx.jp/privacy" target="_blank" rel="noopener">プライバシーポリシー<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="visually-hidden">（新しいタブで開きます）</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <p>運営：Contents X 株式会社</p>
+        <p><small>© 2026 Contents X Co., Ltd.</small></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
