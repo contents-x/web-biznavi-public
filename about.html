@@ -77,13 +77,14 @@
 
       <nav class="site-nav" id="site-nav" aria-label="メインメニュー" data-open="false">
         <ul class="site-nav__list">
-          <!-- サイトナビゲーション（index.html・contact.html・about.html と同じ。直すときは3つそろえる）。
-               ビズナビとは（about.html）だけページがある。ほかはまだ無いので押しても移動しない（仮置き。2026-11-09 に一度外し、2026-12-09 に戻した）。
-               ページを作ったら、各 <a> の data-href を href に変え、class の is-planned・role・aria-disabled・title を外す。
+          <!-- サイトナビゲーション（index.html・about.html・pricing.html・contact.html と同じ。直すときは4つそろえる）。
+               ページがあるのは、ビズナビとは（about.html）と料金（pricing.html。2026-12-09）。
+               導入の流れは専用のページを作らず、料金ページの「03 導入の流れ」（pricing.html#flow）へつなぐ（2026-12-09。それまではトップの ⑤ の index.html#support へつないでいた）。
+               ページがまだ無い項目を仮置きするときは、<a> の href を data-href に変え、class に is-planned、role="link"・aria-disabled="true"・title="ページを準備中です" を付ける。
                導入事例（cases.html）は、実際の事例がまだ無いので 2026-12-09 に外した。作るときは料金の前に、同じ形の <li> を足す -->
           <li class="site-nav__item"><a class="site-nav__link" href="about.html" aria-current="page">ビズナビとは</a></li>
-          <li class="site-nav__item"><a class="site-nav__link is-planned" role="link" aria-disabled="true" title="ページを準備中です" data-href="pricing.html">料金</a></li>
-          <li class="site-nav__item"><a class="site-nav__link is-planned" role="link" aria-disabled="true" title="ページを準備中です" data-href="flow.html">導入の流れ</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="pricing.html">料金</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="pricing.html#flow">導入の流れ</a></li>
           <li class="site-nav__item site-nav__item--cta"><a class="button button--primary" href="contact.html">お問い合わせ<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
       </nav>
@@ -499,7 +500,7 @@
 
     <!-- 04 どんな会社のために（デザイン案 design/about-05-target.png。2026-11-18。2026-12-09 に前の 04 を外したので、番号を 05 から 04 にした）
          - 文言は design/about-prompts.md の「今使う版」。カードの題は2行分の高さをとり、1行の題は上下の中央に置く
-         - 「導入の流れを見る」は、トップの ⑤（index.html#support）へ（導入の流れのページはまだ無い） -->
+         - 「導入の流れを見る」は、料金ページの「03 導入の流れ」（pricing.html#flow）へ（導入の流れの専用のページは作らない。2026-12-09 まではトップの ⑤ へつないでいた） -->
     <section class="about-sec target" id="target" aria-labelledby="target-title">
       <div class="about-sec__inner">
         <p class="section-label"><span class="section-label__num">04</span><span class="section-label__bar" aria-hidden="true"></span>どんな会社のために</p>
@@ -524,7 +525,7 @@
         </ul>
 
         <div class="about-sec__more">
-          <a class="button button--outline about-sec__more-button" href="index.html#support">導入の流れを見る<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="button button--outline about-sec__more-button" href="pricing.html#flow">導入の流れを見る<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -571,7 +572,7 @@
     </section>
 
     <!-- 最後：次に読むページと、お問い合わせの帯（デザイン案 design/about-end.png。2026-11-18）
-         - 「導入の流れ」はトップの ⑤（index.html#support）、漫画はトップの CASE（index.html#manga）へ（専用のページはまだ無い）
+         - 「導入の流れ」は料金ページの「03 導入の流れ」（pricing.html#flow。2026-12-09 まではトップの ⑤）、漫画はトップの CASE（index.html#manga）へ（専用のページは無い）
          - 帯はトップの ⑤ と同じ部品（.cta-band）と同じ文言。大きさと右上の曲線は .cta-band--page で足している -->
     <section class="about-sec about-end">
       <div class="about-sec__inner">
@@ -579,7 +580,7 @@
           <h2 class="section-label next-read__label" id="next-read-title">次に読む</h2>
           <ul class="next-read__list">
             <li>
-              <a class="next-link" href="index.html#support">
+              <a class="next-link" href="pricing.html#flow">
                 <span class="next-link__icon"><svg class="icon icon--steps" aria-hidden="true"><use href="#i-steps"/></svg></span>
                 <span class="next-link__body"><span class="next-link__title">導入の流れ</span><span class="next-link__desc">聞き取りから運用開始まで。</span></span>
                 <svg class="icon next-link__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -607,7 +608,7 @@
     </div>
   </main>
 
-  <!-- 共通フッター（index.html・contact.html と同じ。直すときは3つそろえる） -->
+  <!-- 共通フッター（index.html・about.html・pricing.html・contact.html で同じ。直すときは4つそろえる） -->
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div class="site-footer__top">
@@ -619,9 +620,10 @@
           <p class="site-footer__tagline">営業の記録を、次の一手に。</p>
         </div>
         <nav class="site-footer__nav" aria-label="フッターのメニュー">
-          <!-- フッターの項目（2026-10-23 に構成を変更）。2026-11-09 に、ページがまだ無い項目（よくある質問・セキュリティ・利用規約）を外した。
-               ページを作ったら、お問い合わせと同じ形の <li> を足す（予定の飛び先：faq.html・security.html・terms.html。index.html・contact.html・about.html の3つ） -->
+          <!-- フッターの項目（2026-10-23 に構成を変更）。2026-11-09 に、ページがまだ無い項目（よくある質問・セキュリティ・利用規約）を外した。2026-12-09 に料金を足した。
+               ページを作ったら、お問い合わせと同じ形の <li> を足す（予定の飛び先：faq.html・security.html・terms.html。index.html・about.html・pricing.html・contact.html の4つ） -->
           <ul class="site-footer__links">
+            <li><a href="pricing.html">料金</a></li>
             <li><a href="https://contentsx.jp/company" target="_blank" rel="noopener">会社概要<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="visually-hidden">（新しいタブで開きます）</span></a></li>
             <li><a href="contact.html">お問い合わせ</a></li>
             <li><a href="https://contentsx.jp/privacy" target="_blank" rel="noopener">プライバシーポリシー<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="visually-hidden">（新しいタブで開きます）</span></a></li>

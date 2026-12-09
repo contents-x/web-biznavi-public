@@ -331,6 +331,7 @@
     ".change__cards > li", ".fx-cards > li", ".fx-visual", ".case-card", ".grow-steps > li", ".grow-visual",
     ".start-steps > li", ".issues__cards > li", ".role-card", ".roles__arrow", ".roles__loop", ".work", ".cta-band", ".bk-form",
     ".compare-table", ".target-cards > li", ".about-sec__more", ".faq-list > .faq-item", ".next-read__list > li",
+    ".cost-cards > li", ".plan-cards > li", ".price-band",
   ].join(",");
   const targets = [...document.querySelectorAll(REVEAL)];
   // 同じ親の中では、上から順に 0.09秒ずつ遅らせて出す（最大 0.45秒）

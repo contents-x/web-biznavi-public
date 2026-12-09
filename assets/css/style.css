@@ -2037,7 +2037,8 @@ html.is-manga-open { overflow: hidden; }
   .issues__title, .roles__title, .works__title, .works-steps, .about-sec__title,
   .change__cards > li, .fx-cards > li, .fx-visual, .case-card, .grow-steps > li, .grow-visual,
   .start-steps > li, .issues__cards > li, .role-card, .roles__arrow, .roles__loop, .work, .cta-band, .bk-form,
-  .compare-table, .target-cards > li, .about-sec__more, .faq-list > .faq-item, .next-read__list > li
+  .compare-table, .target-cards > li, .about-sec__more, .faq-list > .faq-item, .next-read__list > li,
+  .cost-cards > li, .plan-cards > li, .price-band
 ) {
   opacity: 0;
   transform: translateY(var(--reveal-shift));
@@ -2049,7 +2050,8 @@ html.is-manga-open { overflow: hidden; }
   .issues__title, .roles__title, .works__title, .works-steps, .about-sec__title,
   .change__cards > li, .fx-cards > li, .fx-visual, .case-card, .grow-steps > li, .grow-visual,
   .start-steps > li, .issues__cards > li, .role-card, .roles__arrow, .roles__loop, .work, .cta-band, .bk-form,
-  .compare-table, .target-cards > li, .about-sec__more, .faq-list > .faq-item, .next-read__list > li
+  .compare-table, .target-cards > li, .about-sec__more, .faq-list > .faq-item, .next-read__list > li,
+  .cost-cards > li, .plan-cards > li, .price-band
 ).is-inview {
   opacity: 1;
   transform: none;
@@ -2144,7 +2146,7 @@ html.is-past-top .scroll-cue { opacity: 0; pointer-events: none; }
   .fx-card, .site-nav__link::after { transition: none !important; }
 }
 @media print {
-  .js-motion :is(.section-label, .change__cards > li, .fx-cards > li, .case-card, .grow-steps > li, .start-steps > li, .issues__cards > li, .role-card, .roles__arrow, .roles__loop, .work, .about-sec__title, .compare-table, .target-cards > li, .about-sec__more, .faq-list > .faq-item, .next-read__list > li, .cta-band) { opacity: 1 !important; transform: none !important; }
+  .js-motion :is(.section-label, .change__cards > li, .fx-cards > li, .case-card, .grow-steps > li, .start-steps > li, .issues__cards > li, .role-card, .roles__arrow, .roles__loop, .work, .about-sec__title, .compare-table, .target-cards > li, .about-sec__more, .faq-list > .faq-item, .next-read__list > li, .cost-cards > li, .plan-cards > li, .price-band, .cta-band) { opacity: 1 !important; transform: none !important; }
 }
 
 /* =========================================================
@@ -2317,15 +2319,15 @@ html.is-past-top .scroll-cue { opacity: 0; pointer-events: none; }
 }
 
 /* =========================================================
-   フッターの項目（2026-10-23 に構成を変更）：6項目を1つの並びにする。
-   PC は3列×2段、スマートフォンは2列。ページがまだ無い項目には「準備中」の札
+   フッターの項目（2026-10-23 に構成を変更）：項目を1つの並びにする。
+   PC は横1列（2026-12-09 に料金を足して4項目）、スマートフォンは2列。ページがまだ無い項目には「準備中」の札
    ========================================================= */
 .site-footer__links {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, auto);
+  grid-template-columns: repeat(4, auto);
   gap: 4px clamp(32px, 4vw, 64px);
   align-content: start;
 }
@@ -3824,7 +3826,7 @@ html.is-past-top .scroll-cue { opacity: 0; pointer-events: none; }
   vertical-align: .2em;
 }
 .work__eyebrow .soon { margin-left: 0; vertical-align: 0; }
-.soon-note { margin: 16px 0 0; font-size: clamp(12px, .85vw, 13.5px); line-height: 1.7; color: var(--c-muted); word-break: auto-phrase; }
+.soon-note, .page-note { margin: 16px 0 0; font-size: clamp(12px, .85vw, 13.5px); line-height: 1.7; color: var(--c-muted); word-break: auto-phrase; }
 .work__caution, .grow__caption { word-break: auto-phrase; }
 .hero__note { margin-top: 22px; }
 .roles__note { margin-top: clamp(20px, 2vw, 32px); }
@@ -4336,3 +4338,261 @@ html.is-past-top .scroll-cue { opacity: 0; pointer-events: none; }
 .stage > .issues::before,
 .stage > .about-sec::before,
 .stage > .about-sec::after { display: none; }
+
+/* =========================================================
+   「料金」ページ（pricing.html。2026-12-09）
+   - デザイン案：design/pricing-hero.png・pricing-01-system.png・pricing-02-plans.png・pricing-03-flow.png・pricing-cta.png
+   - 「ビズナビとは」と同じ部品（.page-hero・.section-label・.text-accent・.about-sec・.start-steps・.cta-band--page・.soon）を使い、
+     ここには料金ページだけの部品を置く
+   - 金額の欄は「お見積り」。数字に差し替えても崩れないよう、欄は横幅いっぱいにとってある
+   ========================================================= */
+
+/* --- HERO：見出しが1行なので、文の幅と見出しの大きさだけ変える。右の図は飾り（文字・数字なし） --- */
+.page-hero--pricing { --copy-w: 760px; --title-fs: 72px; }
+.page-hero--pricing .page-hero__title { margin-top: 30px; line-height: 1.3; }
+.page-hero--pricing .page-hero__lead { margin-top: 30px; }
+/* 文は図の中心より少し上に置く（デザイン案どおり） */
+@media (min-width: 1200px) { .page-hero--pricing .page-hero__copy { padding-bottom: clamp(48px, 5vw, 90px); } }
+.price-visual { max-width: 660px; }
+.price-visual svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pv-ring ellipse { fill: none; stroke: #a6dc3c; stroke-width: 2.2; }
+.pv-back rect { fill: #eaf5da; }
+.pv-paper { fill: #fff; stroke: #e6ece5; stroke-width: 1.5; }
+.pv-badge { fill: #eef8dc; }
+.pv-icon { fill: none; stroke: var(--c-green-800); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pv-bar { fill: #e8ece9; }
+.pv-calc__body { fill: url(#pv-calc); stroke: var(--c-green-700); stroke-width: 3.5; }
+.pv-calc__screen,
+.pv-calc__key { fill: #fff; stroke: var(--c-green-700); stroke-width: 3; }
+.pv-dots circle { fill: #8fd12c; }
+
+@media (min-width: 1680px) {
+  .page-hero--pricing { --copy-w: 800px; --title-fs: 76px; }
+}
+@media (max-width: 1439px) {
+  .page-hero--pricing { --copy-w: 660px; --title-fs: 60px; }
+}
+@media (max-width: 1279px) {
+  .page-hero--pricing { --copy-w: 540px; --title-fs: 48px; }
+}
+@media (max-width: 1199px) {
+  .page-hero--pricing { --title-fs: clamp(34px, 5.6vw, 56px); }
+  .page-hero--pricing .page-hero__title { margin-top: 22px; }
+  .page-hero--pricing .page-hero__lead { margin-top: 20px; }
+  .price-visual { max-width: 440px; }
+}
+@media (max-width: 767px) {
+  .page-hero--pricing .page-hero__title { margin-top: 18px; line-height: 1.4; }
+  .page-hero--pricing .page-hero__lead { margin-top: 14px; }
+}
+@media (max-width: 599px) {
+  .page-hero--pricing { --title-fs: clamp(24px, 7.8vw, 40px); }
+  .price-visual { max-width: 300px; }
+}
+
+/* 登場：ラベル → 見出し → 説明文 → 図（線 → 奥の紙 → 手前の紙 → 電卓 → 点） */
+.js-motion .page-hero--pricing .page-hero__title { animation: rise var(--reveal-dur) var(--ease-out) .15s both; }
+.js-motion .price-visual :is(.pv-ring, .pv-back, .pv-dots) { animation: flow-fade .8s ease-out .3s both; }
+.js-motion .price-visual .pv-card { animation: rise .6s var(--ease-out) both; }
+.js-motion .price-visual .pv-card--layers { animation-delay: .45s; }
+.js-motion .price-visual .pv-card--tag { animation-delay: .6s; }
+.js-motion .price-visual .pv-calc { animation-delay: .75s; }
+.js-motion .price-visual .pv-dots { animation-delay: .9s; }
+
+/* --- 01 料金の仕組み：2枚のカード（あいだに「＋」） --- */
+.cost-cards {
+  --plus-gap: clamp(64px, 7vw, 112px);
+  width: 100%;
+  margin: clamp(28px, 3.6vw, 60px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--plus-gap);
+  text-align: left;
+}
+.cost-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.5vw, 40px) clamp(20px, 2.4vw, 40px) clamp(20px, 2.4vw, 40px);
+  border: 1px solid #e6ece5;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(14, 42, 31, .06), 0 2px 6px rgba(14, 42, 31, .03);
+}
+/* カードのあいだの「＋」（飾り） */
+.cost-card + .cost-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--plus-gap) / -2);
+  width: clamp(36px, 3.6vw, 58px);
+  height: clamp(36px, 3.6vw, 58px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fbf1c' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 3.5v17M3.5 12h17'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: translate(-50%, -50%);
+}
+.cost-card__head { display: flex; align-items: center; gap: clamp(16px, 2vw, 32px); }
+.cost-card__icon {
+  width: clamp(64px, 6.4vw, 104px);
+  height: clamp(64px, 6.4vw, 104px);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eef8dc;
+  color: var(--c-green-700);
+}
+.cost-card__icon .icon { width: 46%; height: 46%; stroke-width: 1.7; }
+.cost-card__title { margin: 0; font-size: clamp(21px, 2.2vw, 36px); line-height: 1.35; font-weight: 900; color: var(--c-ink); font-feature-settings: "palt"; }
+.cost-card__body { flex: 1; margin-top: clamp(16px, 1.9vw, 30px); }
+.cost-card__text { margin: 0; font-size: clamp(14.5px, 1.3vw, 21px); line-height: 1.85; letter-spacing: .04em; color: #4a5750; }
+
+/* 金額の欄（「金額｜お見積り」）。数字に差し替えても崩れないよう、横幅いっぱいにとる */
+.price-box {
+  margin: clamp(22px, 2.4vw, 40px) 0 0;
+  min-height: clamp(68px, 6.2vw, 100px);
+  padding: 10px clamp(16px, 2vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  row-gap: 2px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #eef8d6 0%, #f5fbe7 100%);
+}
+.price-box__label {
+  padding-right: clamp(16px, 2.2vw, 36px);
+  border-right: 1px solid #cddcbf;
+  font-size: clamp(14px, 1.25vw, 20px);
+  line-height: 1.7;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+.price-box__value {
+  margin: 0;
+  padding-left: clamp(16px, 2.2vw, 36px);
+  font-size: clamp(24px, 2.7vw, 44px);
+  line-height: 1.3;
+  font-weight: 900;
+  letter-spacing: .02em;
+  color: var(--c-ink);
+  font-feature-settings: "palt";
+}
+/* 最低利用料金の注記は、他の注記より少し大きくする（料金の大事な条件なので） */
+.price-system__note { margin-top: clamp(20px, 2.4vw, 40px); font-size: clamp(13px, 1.05vw, 17px); }
+
+/* 縦に積む幅：「＋」はカードのあいだの上下まん中 */
+@media (max-width: 899px) {
+  .cost-cards { --plus-gap: 56px; grid-template-columns: minmax(0, 1fr); }
+  .cost-card + .cost-card::before { top: calc(var(--plus-gap) / -2); left: 50%; width: 34px; height: 34px; }
+}
+@media (max-width: 767px) {
+  .cost-cards { --plus-gap: 48px; margin-top: 24px; }
+  .cost-card { padding: 22px 20px 20px; border-radius: 20px; }
+  .cost-card__icon { width: 60px; height: 60px; }
+  .cost-card__title { font-size: 21px; }
+  .cost-card__body { margin-top: 14px; }
+  .cost-card__text { font-size: 14.5px; }
+  .price-box { min-height: 64px; margin-top: 18px; border-radius: 16px; }
+  .price-box__value { font-size: 24px; }
+}
+
+/* --- 02 料金プラン：3枚のカード（ライト・スタンダードは同じ見た目。プレミアムは点線の枠で控えめに）＋下の帯 --- */
+.plan-cards {
+  width: 100%;
+  margin: clamp(28px, 3.4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+  text-align: left;
+}
+.plan-card {
+  --inset: clamp(8px, 1.1vw, 18px);
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(260px, 22vw, 352px);
+  padding: clamp(22px, 2.4vw, 38px) clamp(12px, 1.1vw, 18px) clamp(12px, 1.1vw, 18px);
+  border: 1px solid #e6ece5;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(14, 42, 31, .06), 0 2px 6px rgba(14, 42, 31, .03);
+}
+.plan-card__head { display: flex; align-items: center; gap: clamp(14px, 1.5vw, 24px); padding-inline: var(--inset); }
+.plan-card__icon {
+  width: clamp(52px, 5.4vw, 88px);
+  height: clamp(52px, 5.4vw, 88px);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eef8dc;
+  color: var(--c-green-700);
+}
+.plan-card__icon .icon { width: 46%; height: 46%; stroke-width: 1.8; }
+.plan-card__name { margin: 0; font-size: clamp(21px, 2.2vw, 36px); line-height: 1.35; font-weight: 900; color: var(--c-ink); font-feature-settings: "palt"; }
+.plan-card__body { flex: 1; margin-top: clamp(10px, 1vw, 16px); padding-inline: var(--inset); }
+.plan-card__lead { margin: 0; font-size: clamp(15px, 1.4vw, 22px); line-height: 1.7; font-weight: 500; color: var(--c-text); }
+.plan-card__text { margin: 4px 0 0; font-size: clamp(13px, 1vw, 16px); line-height: 1.8; color: #4a5750; }
+.price-box--plan {
+  margin-top: clamp(18px, 2vw, 32px);
+  min-height: clamp(64px, 5.8vw, 94px);
+  padding-inline: clamp(12px, 1.4vw, 24px);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f0f7e6 0%, #f8fbf3 100%);
+}
+.price-box--plan .price-box__label { padding-right: clamp(12px, 1.6vw, 26px); font-size: clamp(12px, 1.05vw, 17px); color: var(--c-muted); }
+.price-box--plan .price-box__value { padding-left: clamp(12px, 1.6vw, 26px); font-size: clamp(22px, 2.4vw, 40px); }
+
+/* プレミアム：提供開始は別途ご案内。点線の枠・薄い灰色で、金額の欄は置かない */
+.plan-card--later { border: 2px dashed #cdd5cd; background: #f4f6f4; box-shadow: none; }
+.plan-card--later .plan-card__icon { background: #e8f0e2; }
+.plan-card--later .plan-card__name { color: #3a4540; }
+.plan-card--later .plan-card__text { margin-top: clamp(6px, .8vw, 12px); font-size: clamp(13.5px, 1.2vw, 19px); color: var(--c-muted); }
+
+/* 下の帯（白〜うすいライム。03 の下の一文も同じ部品） */
+.price-band {
+  width: 100%;
+  margin: clamp(24px, 2.8vw, 48px) 0 0;
+  padding: clamp(18px, 2vw, 32px) clamp(20px, 3vw, 48px);
+  border: 1px solid #dbe7cd;
+  border-radius: 22px;
+  background: linear-gradient(90deg, #fff 0%, #fafdf4 50%, #eff8dc 100%);
+  box-shadow: 0 10px 26px rgba(14, 42, 31, .04);
+  font-size: clamp(16px, 1.65vw, 27px);
+  line-height: 1.6;
+  font-weight: 700;
+  color: var(--c-ink);
+  font-feature-settings: "palt";
+  text-align: center;
+}
+.price-band .soon { font-size: clamp(11px, .95vw, 15px); vertical-align: .2em; }
+
+/* プランを1列に（3列だと金額の欄が窮屈になる幅から） */
+@media (max-width: 899px) {
+  .plan-cards { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
+  .plan-card { min-height: 0; }
+}
+@media (max-width: 767px) {
+  .plan-cards { margin-top: 24px; gap: 12px; }
+  .plan-card { padding: 20px 12px 12px; border-radius: 20px; }
+  .plan-card__icon { width: 52px; height: 52px; }
+  .plan-card__name { font-size: 21px; }
+  .plan-card__body { margin-top: 10px; }
+  .plan-card__lead { font-size: 15.5px; }
+  .plan-card--later .plan-card__text { font-size: 14px; }
+  .price-box--plan { min-height: 60px; margin-top: 16px; border-radius: 14px; }
+  .price-box--plan .price-box__value { font-size: 23px; }
+  .price-band { margin-top: 20px; padding: 16px 18px; border-radius: 18px; font-size: 15.5px; }
+}
+
+/* --- 03 導入の流れ：ステップはトップの ⑤（.start-steps）、下の一文は 02 と同じ帯（.price-band） --- */
+.price-flow .start-steps { margin-top: clamp(28px, 3.4vw, 56px); }
+
+/* --- 最後：お問い合わせの帯（「ビズナビとは」の最後と同じ .cta-band--page）。前に「次に読む」が無いので、上の余白だけ詰める --- */
+.price-end { padding-top: clamp(8px, 1vw, 16px); }
+.price-end .cta-band--page { margin-top: 0; }
