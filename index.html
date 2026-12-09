@@ -87,9 +87,12 @@
       <nav class="site-nav" id="site-nav" aria-label="メインメニュー" data-open="false">
         <ul class="site-nav__list">
           <!-- サイトナビゲーション（index.html・contact.html・about.html と同じ。直すときは3つそろえる）。
-               2026-11-09 に、ページがまだ無い項目（導入事例・料金・導入の流れ）を外した。
-               ページを作ったら、ビズナビとはと同じ形の <li> を足す（予定の飛び先：cases.html・pricing.html・flow.html） -->
+               ビズナビとは（about.html）だけページがある。ほかはまだ無いので押しても移動しない（仮置き。2026-11-09 に一度外し、2026-12-09 に戻した）。
+               ページを作ったら、各 <a> の data-href を href に変え、class の is-planned・role・aria-disabled・title を外す。
+               導入事例（cases.html）は、実際の事例がまだ無いので 2026-12-09 に外した。作るときは料金の前に、同じ形の <li> を足す -->
           <li class="site-nav__item"><a class="site-nav__link" href="about.html">ビズナビとは</a></li>
+          <li class="site-nav__item"><a class="site-nav__link is-planned" role="link" aria-disabled="true" title="ページを準備中です" data-href="pricing.html">料金</a></li>
+          <li class="site-nav__item"><a class="site-nav__link is-planned" role="link" aria-disabled="true" title="ページを準備中です" data-href="flow.html">導入の流れ</a></li>
           <li class="site-nav__item site-nav__item--cta"><a class="button button--primary" href="contact.html">お問い合わせ<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
       </nav>

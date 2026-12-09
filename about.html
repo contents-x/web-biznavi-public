@@ -51,6 +51,14 @@
     <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
     <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
     <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 18v-3M11 18v-6M16 18v-8"/><path d="m4 11 5-4 4 3 7-6"/><path d="M16 4h4v4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m2 12.65 9.17 4.16a2 2 0 0 0 1.66 0L22 12.65"/><path d="m2 17.65 9.17 4.16a2 2 0 0 0 1.66 0L22 17.65"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 8h7M14 8h7M3 16h11M18 16h3"/><circle cx="12" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-steps" viewBox="0 0 32 24"><circle cx="5" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="27" cy="12" r="3"/><path d="M8 12h5M19 12h5"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -70,9 +78,12 @@
       <nav class="site-nav" id="site-nav" aria-label="メインメニュー" data-open="false">
         <ul class="site-nav__list">
           <!-- サイトナビゲーション（index.html・contact.html・about.html と同じ。直すときは3つそろえる）。
-               2026-11-09 に、ページがまだ無い項目（導入事例・料金・導入の流れ）を外した。
-               ページを作ったら、ビズナビとはと同じ形の <li> を足す（予定の飛び先：cases.html・pricing.html・flow.html） -->
+               ビズナビとは（about.html）だけページがある。ほかはまだ無いので押しても移動しない（仮置き。2026-11-09 に一度外し、2026-12-09 に戻した）。
+               ページを作ったら、各 <a> の data-href を href に変え、class の is-planned・role・aria-disabled・title を外す。
+               導入事例（cases.html）は、実際の事例がまだ無いので 2026-12-09 に外した。作るときは料金の前に、同じ形の <li> を足す -->
           <li class="site-nav__item"><a class="site-nav__link" href="about.html" aria-current="page">ビズナビとは</a></li>
+          <li class="site-nav__item"><a class="site-nav__link is-planned" role="link" aria-disabled="true" title="ページを準備中です" data-href="pricing.html">料金</a></li>
+          <li class="site-nav__item"><a class="site-nav__link is-planned" role="link" aria-disabled="true" title="ページを準備中です" data-href="flow.html">導入の流れ</a></li>
           <li class="site-nav__item site-nav__item--cta"><a class="button button--primary" href="contact.html">お問い合わせ<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
       </nav>
@@ -210,6 +221,20 @@
       </div>
     </section>
 
+    <!-- 01〜最後の舞台（2026-11-18。トップの ②〜⑤ と同じ）。背景（.stage__bg）は画面に固定され、各セクションのカードや文字だけがその上を流れる。
+         各セクションが持っていた背景と飾りは使っていない（この <div class="stage"> を外せば元に戻る） -->
+    <div class="stage" data-stage>
+      <div class="stage__track" aria-hidden="true">
+        <div class="stage__bg">
+          <svg class="stage__shapes" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <path d="M1600 0V420C1500 300 1380 190 1220 120C1120 76 1040 40 990 0Z" fill="#e6f4d3"/>
+            <path d="M1600 0V250C1540 170 1470 100 1380 50C1340 28 1310 12 1290 0Z" fill="#d7eebd" opacity=".7"/>
+            <path d="M0 1000V640C110 700 210 790 280 1000Z" fill="#e9f5dc"/>
+            <path d="M0 1000V820C60 850 110 910 130 1000Z" fill="#dcefc6" opacity=".8"/>
+          </svg>
+        </div>
+      </div>
+
     <!-- 01 営業でよく起きていること（デザイン案 design/about-01-issues.png の案3・フロー・区切り線型。2026-10-27）
          - 文言はご指定のとおり（変えない）。カードの説明文は .nw の句の切れ目でだけ折り返す
          - カードの間の「›」と、区切り線の丸い「∨」は飾り（style.css の .issues__cards と .issues__divider） -->
@@ -325,17 +350,17 @@
         <h2 class="works__title" id="works-title"><span class="nw">記録が、</span><span class="nw"><span class="text-accent">次にやること</span>に</span><span class="nw">変わるまで。</span></h2>
 
         <ol class="works-steps" aria-label="4つのはたらき">
-          <li class="works-step is-current"><span class="works-step__num">01</span>貯まる</li>
-          <li class="works-step"><span class="works-step__num">02</span>学ぶ</li>
-          <li class="works-step"><span class="works-step__num">03</span>出す</li>
-          <li class="works-step"><span class="works-step__num">04</span>測る</li>
+          <li class="works-step"><a class="works-step__link" href="#work-store"><span class="works-step__icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span>貯まる</a></li>
+          <li class="works-step"><a class="works-step__link" href="#work-learn"><span class="works-step__icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>学ぶ</a></li>
+          <li class="works-step"><a class="works-step__link" href="#work-output"><span class="works-step__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>出す</a></li>
+          <li class="works-step"><a class="works-step__link" href="#work-measure"><span class="works-step__icon"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>測る</a></li>
         </ol>
 
         <div class="works__blocks">
           <!-- 01 貯まる：文が左、議事録の画面が右 -->
           <article class="work" id="work-store" aria-labelledby="work-store-title">
             <div class="work__text">
-              <p class="work__eyebrow"><span class="work__num">01</span><span class="work__rule" aria-hidden="true"></span>貯まる</p>
+              <p class="work__eyebrow"><span class="work__icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span><span class="work__rule" aria-hidden="true"></span>貯まる</p>
               <h3 class="work__title" id="work-store-title"><span class="nw">商談のあと、</span><span class="nw">議事録と「やること」が</span><span class="nw">できています。</span></h3>
               <p class="work__lead"><span class="nw">メール・電話・商談・議事録が、</span><br class="br-pc"><span class="nw">顧客ごとに時系列で</span><span class="nw">残ります。</span><br class="br-pc"><span class="nw">Gmail をつなぐと、</span><span class="nw">メールは自動で取り込まれます。</span><br class="br-pc"><span class="nw">人が入れるのは、</span><span class="nw">会ったあとの結果が中心です。</span></p>
               <p class="work__caution">※Google Meet で Gemini の「メモを取る」を使った商談が対象です。議事録は翌朝までにできます。</p>
@@ -367,7 +392,7 @@
           <!-- 02 学ぶ：図が左、文が右（.work--reverse。読み上げとスマホでは文が先） -->
           <article class="work work--reverse" id="work-learn" aria-labelledby="work-learn-title">
             <div class="work__text">
-              <p class="work__eyebrow"><span class="work__num">02</span><span class="work__rule" aria-hidden="true"></span>学ぶ<span class="soon">順次提供</span></p>
+              <p class="work__eyebrow"><span class="work__icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span><span class="work__rule" aria-hidden="true"></span>学ぶ<span class="soon">順次提供</span></p>
               <h3 class="work__title" id="work-learn-title"><span class="nw">使うほど、</span><span class="nw">御社の売れ方に合った</span><span class="nw">判断になります。</span></h3>
               <p class="work__lead"><span class="nw">受注した案件と</span><span class="nw">失注した案件の動き方を、</span><br class="br-pc"><span class="nw">御社のデータから</span><span class="nw">突き合わせます。</span></p>
               <p class="work__caution">※順次提供です。受注・失注した案件がある程度たまるまでは、判断の候補は出ません。</p>
@@ -405,7 +430,7 @@
           <!-- 03 出す：文と小さな表が左、AIの次の一手の提案（サンプル）が右。ボタンは表示だけで押せない -->
           <article class="work work--even" id="work-output" aria-labelledby="work-output-title">
             <div class="work__text">
-              <p class="work__eyebrow"><span class="work__num">03</span><span class="work__rule" aria-hidden="true"></span>出す<span class="soon">順次提供</span></p>
+              <p class="work__eyebrow"><span class="work__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span><span class="work__rule" aria-hidden="true"></span>出す<span class="soon">順次提供</span></p>
               <h3 class="work__title" id="work-output-title"><span class="nw">顧客ごとに、</span><span class="nw">今やるべき動きを</span><span class="nw">「誰に・何を・なぜ今」で</span><span class="nw">出します。</span></h3>
               <p class="work__lead work__lead--palt"><span class="nw">貯まった記録から、</span><span class="nw">次にやることを判断します。</span><br class="br-pc"><span class="nw">断られた理由</span><span class="nw">（時期・予算・必要性・社内の判断）ごとに、</span><br class="br-pc"><span class="nw">もう一度連絡する時期と</span><span class="nw">内容も変えます。</span></p>
 
@@ -453,7 +478,7 @@
           <!-- 04 測る：5つの指標のカードが左、文が右（.work--reverse）。数値は出さない（灰色の棒で伏せる。棒は飾りで、グラフの機能は無い） -->
           <article class="work work--reverse" id="work-measure" aria-labelledby="work-measure-title">
             <div class="work__text">
-              <p class="work__eyebrow"><span class="work__num">04</span><span class="work__rule" aria-hidden="true"></span>測る<span class="soon">順次提供</span></p>
+              <p class="work__eyebrow"><span class="work__icon"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span><span class="work__rule" aria-hidden="true"></span>測る<span class="soon">順次提供</span></p>
               <h3 class="work__title" id="work-measure-title"><span class="nw">結果だけでなく、</span><span class="nw">途中の動きを</span><span class="nw">数字で見ます。</span></h3>
               <p class="work__lead"><span class="nw">出した動きが</span><span class="nw">どれだけ実行されたかを、</span><br class="br-pc"><span class="nw">新しい指標で追います。</span></p>
             </div>
@@ -471,6 +496,115 @@
         </div>
       </div>
     </section>
+
+    <!-- 04 どんな会社のために（デザイン案 design/about-05-target.png。2026-11-18。2026-12-09 に前の 04 を外したので、番号を 05 から 04 にした）
+         - 文言は design/about-prompts.md の「今使う版」。カードの題は2行分の高さをとり、1行の題は上下の中央に置く
+         - 「導入の流れを見る」は、トップの ⑤（index.html#support）へ（導入の流れのページはまだ無い） -->
+    <section class="about-sec target" id="target" aria-labelledby="target-title">
+      <div class="about-sec__inner">
+        <p class="section-label"><span class="section-label__num">04</span><span class="section-label__bar" aria-hidden="true"></span>どんな会社のために</p>
+        <h2 class="about-sec__title" id="target-title"><span class="nw">営業3〜50名の会社に、</span><span class="nw text-marker"><span class="text-accent">必要なことだけ。</span></span></h2>
+
+        <ul class="target-cards">
+          <li class="target-card">
+            <span class="target-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-funnel"/></svg></span>
+            <h3 class="target-card__title"><span><span class="nw">必要なことに、</span><span class="nw">絞っています</span></span></h3>
+            <p class="target-card__text"><span class="nw">機能の数で</span><span class="nw">選ぶものではありません。</span><span class="nw">営業の記録と、</span><span class="nw">次にやることに</span><span class="nw">絞っています。</span></p>
+          </li>
+          <li class="target-card">
+            <span class="target-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <h3 class="target-card__title"><span><span class="nw">1か所に、</span><span class="nw">まとまります</span></span></h3>
+            <p class="target-card__text"><span class="nw">顧客・案件・</span><span class="nw">やり取りの記録・</span><span class="nw">次の予定・</span><span class="nw">断られた理由が、</span><span class="nw">1か所に残ります。</span></p>
+          </li>
+          <li class="target-card">
+            <span class="target-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span>
+            <h3 class="target-card__title"><span><span class="nw">合わせるのは設定。</span><span class="nw">開発ではありません</span></span></h3>
+            <p class="target-card__text"><span class="nw">項目や段階の名前を、</span><span class="nw">御社の呼び方に</span><span class="nw">合わせて設定します。</span></p>
+          </li>
+        </ul>
+
+        <div class="about-sec__more">
+          <a class="button button--outline about-sec__more-button" href="index.html#support">導入の流れを見る<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 よくあるご質問（デザイン案 design/about-06-faq.png。2026-11-18。2026-12-09 に番号を 06 から 05 にした）
+         - 開閉は <details>（JavaScript は使わない）。3つとも開いた状態から始める
+         - 1つ目の文言は design/about-prompts.md の「今使う版」。2つ目と3つ目（2026-12-09）の答えは、
+           このページの 04 の3枚目のカードと、最後のお問い合わせの帯と同じ文 -->
+    <section class="about-sec faq" id="faq" aria-labelledby="faq-title">
+      <div class="about-sec__inner">
+        <p class="section-label"><span class="section-label__num">05</span><span class="section-label__bar" aria-hidden="true"></span>よくあるご質問</p>
+        <h2 class="about-sec__title" id="faq-title"><span class="nw">導入の前に、</span><span class="nw text-marker"><span class="text-accent">よく聞かれること。</span></span></h2>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-item__q"><span class="faq-item__mark" aria-hidden="true">Q</span><span class="faq-item__question"><span class="nw">今の管理表から</span><span class="nw">移せますか？</span></span><span class="faq-item__toggle" aria-hidden="true"><svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+            <div class="faq-item__a">
+              <span class="faq-item__mark faq-item__mark--a" aria-hidden="true">A</span>
+              <div class="faq-item__body">
+                <p class="faq-item__answer"><span class="nw">移せます。</span><span class="nw">データの移行は、</span><span class="nw">導入のときに</span><span class="nw">お手伝いします。</span></p>
+              </div>
+            </div>
+          </details>
+          <details class="faq-item" open>
+            <summary class="faq-item__q"><span class="faq-item__mark" aria-hidden="true">Q</span><span class="faq-item__question"><span class="nw">導入のときに、</span><span class="nw">開発は必要ですか？</span></span><span class="faq-item__toggle" aria-hidden="true"><svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+            <div class="faq-item__a">
+              <span class="faq-item__mark faq-item__mark--a" aria-hidden="true">A</span>
+              <div class="faq-item__body">
+                <p class="faq-item__answer"><span class="nw">必要ありません。</span><span class="nw">項目や段階の名前を、</span><span class="nw">御社の呼び方に</span><span class="nw">合わせて設定します。</span></p>
+              </div>
+            </div>
+          </details>
+          <details class="faq-item" open>
+            <summary class="faq-item__q"><span class="faq-item__mark" aria-hidden="true">Q</span><span class="faq-item__question"><span class="nw">契約の前に、</span><span class="nw">画面を見られますか？</span></span><span class="faq-item__toggle" aria-hidden="true"><svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+            <div class="faq-item__a">
+              <span class="faq-item__mark faq-item__mark--a" aria-hidden="true">A</span>
+              <div class="faq-item__body">
+                <p class="faq-item__answer"><span class="nw">見られます。</span><span class="nw">ご契約の前に、</span><span class="nw">今の管理表を拝見して、</span><span class="nw">仮の画面をお作りします。</span></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最後：次に読むページと、お問い合わせの帯（デザイン案 design/about-end.png。2026-11-18）
+         - 「導入の流れ」はトップの ⑤（index.html#support）、漫画はトップの CASE（index.html#manga）へ（専用のページはまだ無い）
+         - 帯はトップの ⑤ と同じ部品（.cta-band）と同じ文言。大きさと右上の曲線は .cta-band--page で足している -->
+    <section class="about-sec about-end">
+      <div class="about-sec__inner">
+        <nav class="next-read" aria-labelledby="next-read-title">
+          <h2 class="section-label next-read__label" id="next-read-title">次に読む</h2>
+          <ul class="next-read__list">
+            <li>
+              <a class="next-link" href="index.html#support">
+                <span class="next-link__icon"><svg class="icon icon--steps" aria-hidden="true"><use href="#i-steps"/></svg></span>
+                <span class="next-link__body"><span class="next-link__title">導入の流れ</span><span class="next-link__desc">聞き取りから運用開始まで。</span></span>
+                <svg class="icon next-link__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="next-link" href="index.html#manga">
+                <span class="next-link__icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+                <span class="next-link__body"><span class="next-link__title">漫画で見る活用イメージ</span><span class="next-link__desc"><span class="nw">受注を逃していた会社が、</span><span class="nw">変わるまで。</span></span></span>
+                <svg class="icon next-link__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="cta-band cta-band--page">
+          <div class="cta-band__text">
+            <h2 class="cta-band__title"><span class="nw">まずは、</span><span class="nw">ビズセールスナビを</span><br class="br-pc"><span class="nw">見てみませんか？</span></h2>
+            <p class="cta-band__lead"><span class="nw">ご契約の前に、</span><span class="nw">今の管理表を拝見して、</span><span class="nw">仮の画面をお作りします。</span><br class="br-pc"><span class="nw">まずは、お気軽にご相談ください。</span></p>
+          </div>
+          <a class="button button--primary cta-band__button" href="contact.html?source=demo">デモを申し込む<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    </div>
   </main>
 
   <!-- 共通フッター（index.html・contact.html と同じ。直すときは3つそろえる） -->

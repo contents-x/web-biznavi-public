@@ -327,9 +327,10 @@
     ".section-label", ".change__title", ".change__lead", ".features__title", ".features__lead",
     ".manga__title", ".manga__lead", ".grow__title", ".grow__lead", ".start__title", ".start__lead",
     ".contact__eyebrow", ".contact__title", ".contact__lead",
-    ".issues__title", ".roles__title", ".works__title", ".works-steps",
+    ".issues__title", ".roles__title", ".works__title", ".works-steps", ".about-sec__title",
     ".change__cards > li", ".fx-cards > li", ".fx-visual", ".case-card", ".grow-steps > li", ".grow-visual",
     ".start-steps > li", ".issues__cards > li", ".role-card", ".roles__arrow", ".roles__loop", ".work", ".cta-band", ".bk-form",
+    ".compare-table", ".target-cards > li", ".about-sec__more", ".faq-list > .faq-item", ".next-read__list > li",
   ].join(",");
   const targets = [...document.querySelectorAll(REVEAL)];
   // 同じ親の中では、上から順に 0.09秒ずつ遅らせて出す（最大 0.45秒）
